@@ -10,12 +10,13 @@ export default defineConfig(() => {
     base: './',
     plugins: [react(), tailwindcss()],
     build: {
-      // Two pages: the home page and the small-business services page
-      // (served at nuvonixlabs.com/services/).
+      // Three pages: the home page (AI systems for businesses), the accounting
+      // AI-policy page (/services/) and the AI-lab evaluation page (/eval/).
       rollupOptions: {
         input: {
           main: path.resolve(import.meta.dirname, 'index.html'),
           services: path.resolve(import.meta.dirname, 'services/index.html'),
+          eval: path.resolve(import.meta.dirname, 'eval/index.html'),
         },
       },
     },
