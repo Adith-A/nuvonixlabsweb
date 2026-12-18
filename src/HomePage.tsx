@@ -467,6 +467,7 @@ export default function HomePage() {
                 <a href="#system" className="nx-nav-link">What It Does</a>
                 <a href="#industries" className="nx-nav-link">Who It&rsquo;s For</a>
                 <a href="#pricing" className="nx-nav-link">Pricing</a>
+                <a href="#ai-labs" className="nx-nav-link">For AI Labs</a>
               </nav>
               <a href="#contact" className="nx-btn-primary">Book a Call</a>
             </div>
@@ -678,8 +679,62 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* For AI labs: RL environments and evaluations */}
+      <section className="nx-section nx-section-surface" id="ai-labs">
+        <div className="nx-container">
+          <div className="nx-section-header">
+            <span className="nx-section-kicker">For AI labs</span>
+            <h2 className="nx-section-title">Finance &amp; Accounting RL Environments and Evaluations</h2>
+            <p className="nx-section-sub">
+              We also build expert-written finance and accounting tasks for teams training and evaluating frontier models: realistic multi-file scenarios, deterministic answer keys and automated graders that score a model against verified ground truth.
+            </p>
+          </div>
+          <div className="nx-grid-3">
+            <div className="nx-card">
+              <div className="nx-card-icon">
+                <Svg>
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </Svg>
+              </div>
+              <h3 className="nx-card-title">Realistic business scenarios</h3>
+              <p className="nx-card-desc">Multi-file tasks built from ledgers, contracts and payment data, grounded in the standards a model has to apply, such as ASC 606.</p>
+            </div>
+            <div className="nx-card">
+              <div className="nx-card-icon">
+                <Svg>
+                  <polyline points="20 6 9 17 4 12" />
+                </Svg>
+              </div>
+              <h3 className="nx-card-title">Deterministic answer keys</h3>
+              <p className="nx-card-desc">Step-by-step derivations and exact citations, with integer-cent verification code, so every attempt is graded against verified ground truth.</p>
+            </div>
+            <div className="nx-card">
+              <div className="nx-card-icon">
+                <Svg>
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </Svg>
+              </div>
+              <h3 className="nx-card-title">Graders for RL and evals</h3>
+              <p className="nx-card-desc">Binary or rubric scoring formatted for automated training and evaluation harnesses, or for expert human review.</p>
+            </div>
+          </div>
+          <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginTop: 36 }}>
+            <a href="eval/" className="nx-btn-primary" style={{ padding: '13px 28px', fontSize: '0.96rem' }}>
+              See the AI Lab Offer
+            </a>
+            <a href="https://github.com/Adith-A/nuvonix-accounting-eval-sample" target="_blank" rel="noopener noreferrer" className="nx-btn-secondary" style={{ padding: '12px 26px', fontSize: '0.96rem' }}>
+              View the Public Sample on GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ */}
-      <section className="nx-section nx-section-surface" id="faq">
+      <section className="nx-section" id="faq">
         <div className="nx-container">
           <div className="nx-section-header">
             <span className="nx-section-kicker">Questions</span>
@@ -697,7 +752,7 @@ export default function HomePage() {
       </section>
 
       {/* Contact */}
-      <section className="nx-section" id="contact">
+      <section className="nx-section nx-section-surface" id="contact">
         <div className="nx-container">
           <div className="nx-section-header">
             <span className="nx-section-kicker">Get started</span>
@@ -781,7 +836,7 @@ export default function HomePage() {
               <a href="#pricing" className="nx-footer-link">Pricing</a>
               <a href="#contact" className="nx-footer-link">Book a Call</a>
               <a href="services/" className="nx-footer-link">AI Policy for Accounting Firms</a>
-              <a href="eval/" className="nx-footer-link">AI Training Data for AI Labs</a>
+              <a href="#ai-labs" className="nx-footer-link">RL Environments &amp; Evals for AI Labs</a>
             </nav>
           </div>
           <div className="nx-footer-bottom">
