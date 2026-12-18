@@ -90,7 +90,7 @@ export default function App() {
         <div className="nx-container">
           <div className="nx-header-inner">
             {/* Logo */}
-            <a href={import.meta.env.BASE_URL} className="nx-brand" aria-label="Nuvonix Labs Home">
+            <a href="../" className="nx-brand" aria-label="Nuvonix Labs Home">
               <img src={logoMark} alt="Nuvonix Labs" className="nx-logo-img" />
               <span>Nuvonix Labs</span>
             </a>
@@ -99,7 +99,7 @@ export default function App() {
             <div className="nx-nav-group">
               <nav className="nx-nav-links" aria-label="Primary navigation">
                 <a href="#overview" className="nx-nav-link">What We Build</a>
-                <a href="services/" className="nx-nav-link">Small Business AI</a>
+                <a href="../" className="nx-nav-link">AI Systems for Businesses</a>
                 <a
                   href="https://github.com/Adith-A/nuvonix-accounting-eval-sample"
                   target="_blank"
@@ -416,8 +416,8 @@ export default function App() {
               >
                 GitHub Sample
               </a>
-              <a href="services/" className="nx-footer-link">
-                Small Business AI &amp; Websites
+              <a href="../" className="nx-footer-link">
+                AI Systems for Businesses
               </a>
               <button
                 type="button"
