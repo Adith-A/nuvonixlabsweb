@@ -19,13 +19,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
+      # Exact versions from package-lock.json, so a compromised new release
+      # of a dependency can't slip into a deploy.
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
+      - name: Check for known vulnerabilities
+        run: npm audit --omit=dev --audit-level=high
 
       - name: Build
         run: npm run build

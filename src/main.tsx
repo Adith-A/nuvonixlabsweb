@@ -1,4 +1,5 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
+import './boot';
 import { createRoot } from 'react-dom/client';
 import HomePage from './HomePage.tsx';
 import './index.css';

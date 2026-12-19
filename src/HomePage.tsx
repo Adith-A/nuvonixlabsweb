@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { sendContactEmail } from './lib/contact';
+import { sendContactEmail, looksAutomated } from './lib/contact';
+import Honeypot from './lib/Honeypot';
 import logoMark from './assets/logo-mark.png';
 import { SITE_CSS } from './siteStyles';
 
@@ -422,6 +423,10 @@ export default function HomePage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (looksAutomated(e.currentTarget as HTMLFormElement)) {
+      setSent(true);
+      return;
+    }
     const name = form.name.trim();
     const email = form.email.trim();
     const business = form.business.trim();
@@ -453,13 +458,14 @@ export default function HomePage() {
   return (
     <div className="nx-app">
       <style>{SITE_CSS + PAGE_CSS}</style>
+      <a href="#main" className="nx-skip-link">Skip to main content</a>
 
       {/* Header */}
       <header className="nx-header">
         <div className="nx-container">
           <div className="nx-header-inner">
             <a href="./" className="nx-brand" aria-label="Nuvonix Labs home">
-              <img src={logoMark} alt="Nuvonix Labs" className="nx-logo-img" />
+              <img src={logoMark} alt="" className="nx-logo-img" />
               <span>Nuvonix Labs</span>
             </a>
             <div className="nx-nav-group">
@@ -474,6 +480,8 @@ export default function HomePage() {
           </div>
         </div>
       </header>
+
+      <main id="main">
 
       {/* Hero */}
       <section className="nx-hero" id="hero">
@@ -783,24 +791,25 @@ export default function HomePage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="nx-form">
+                <Honeypot />
                 <div className="nx-form-group">
                   <label htmlFor="h-name" className="nx-label">Your Name</label>
-                  <input id="h-name" type="text" required className="nx-input" placeholder="e.g. Jordan Miller"
+                  <input id="h-name" autoComplete="name" type="text" required className="nx-input" placeholder="e.g. Jordan Miller"
                     value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
                 </div>
                 <div className="nx-form-group">
                   <label htmlFor="h-email" className="nx-label">Email</label>
-                  <input id="h-email" type="email" required className="nx-input" placeholder="name@yourbusiness.com"
+                  <input id="h-email" autoComplete="email" type="email" required className="nx-input" placeholder="name@yourbusiness.com"
                     value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
                 </div>
                 <div className="nx-form-group">
                   <label htmlFor="h-business" className="nx-label">Business Name</label>
-                  <input id="h-business" type="text" required className="nx-input" placeholder="e.g. Miller Family Dental"
+                  <input id="h-business" autoComplete="organization" type="text" required className="nx-input" placeholder="e.g. Miller Family Dental"
                     value={form.business} onChange={(e) => setForm({ ...form, business: e.target.value })} />
                 </div>
                 <div className="nx-form-group">
                   <label htmlFor="h-phone" className="nx-label">Phone (Optional)</label>
-                  <input id="h-phone" type="tel" className="nx-input" placeholder="(502) 555-0123"
+                  <input id="h-phone" autoComplete="tel" type="tel" className="nx-input" placeholder="(502) 555-0123"
                     value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
                 </div>
                 <div className="nx-form-group">
@@ -823,12 +832,14 @@ export default function HomePage() {
         </div>
       </section>
 
+      </main>
+
       {/* Footer */}
       <footer className="nx-footer">
         <div className="nx-container">
           <div className="nx-footer-inner">
             <a href="./" style={{ display: 'flex', alignItems: 'center', gap: '10px' }} aria-label="Nuvonix Labs home">
-              <img src={logoMark} alt="Nuvonix Labs" className="nx-footer-logo-img" />
+              <img src={logoMark} alt="" className="nx-footer-logo-img" />
               <strong style={{ color: 'var(--nx-navy)', fontSize: '1.05rem', letterSpacing: '-0.02em' }}>Nuvonix Labs</strong>
             </a>
             <nav className="nx-footer-links" aria-label="Footer navigation">
@@ -837,6 +848,9 @@ export default function HomePage() {
               <a href="#contact" className="nx-footer-link">Book a Call</a>
               <a href="services/" className="nx-footer-link">AI Policy for Accounting Firms</a>
               <a href="#ai-labs" className="nx-footer-link">RL Environments &amp; Evals for AI Labs</a>
+              <a href="privacy/" className="nx-footer-link">Privacy Policy</a>
+              <a href="terms/" className="nx-footer-link">Terms of Use</a>
+              <a href="accessibility/" className="nx-footer-link">Accessibility</a>
             </nav>
           </div>
           <div className="nx-footer-bottom">
