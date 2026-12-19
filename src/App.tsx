@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { sendContactEmail } from './lib/contact';
+import { sendContactEmail, looksAutomated } from './lib/contact';
+import Honeypot from './lib/Honeypot';
 // Imported (not served from /public) so the built file name changes whenever
 // the logo changes, and browsers can never show a stale cached copy.
 import logoMark from './assets/logo-mark.png';
@@ -8,7 +9,6 @@ import { SITE_CSS } from './siteStyles';
 export default function App() {
   // Contact Modal State
   const [contactModalOpen, setContactModalOpen] = useState(false);
-  const [legalModalOpen, setLegalModalOpen] = useState<'terms' | 'privacy' | null>(null);
 
   // Contact Form State
   const [contactForm, setContactForm] = useState({
@@ -26,7 +26,6 @@ export default function App() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setContactModalOpen(false);
-        setLegalModalOpen(null);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -36,6 +35,10 @@ export default function App() {
   // Handle Contact Form Submission (emails the message via FormSubmit, see lib/contact.ts)
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (looksAutomated(e.currentTarget as HTMLFormElement)) {
+      setContactSuccess(true);
+      return;
+    }
     const trimmedName = contactForm.name.trim();
     const trimmedEmail = contactForm.email.trim();
     const trimmedMsg = contactForm.message.trim();
@@ -82,6 +85,7 @@ export default function App() {
           FLUID, ULTRA-SMOOTH LIGHT-MODE STYLESHEET
          ========================================================================= */}
       <style>{SITE_CSS}</style>
+      <a href="#main" className="nx-skip-link">Skip to main content</a>
 
       {/* =========================================================================
           1. HEADER (CLEAN STICKY NAV)
@@ -91,7 +95,7 @@ export default function App() {
           <div className="nx-header-inner">
             {/* Logo */}
             <a href="../" className="nx-brand" aria-label="Nuvonix Labs Home">
-              <img src={logoMark} alt="Nuvonix Labs" className="nx-logo-img" />
+              <img src={logoMark} alt="" className="nx-logo-img" />
               <span>Nuvonix Labs</span>
             </a>
 
@@ -115,7 +119,6 @@ export default function App() {
                 type="button"
                 className="nx-btn-primary"
                 onClick={openContact}
-                aria-label="Contact Nuvonix Labs"
               >
                 <span>Contact Us</span>
               </button>
@@ -123,6 +126,8 @@ export default function App() {
           </div>
         </div>
       </header>
+
+      <main id="main">
 
       {/* =========================================================================
           2. HERO SECTION (NO FAKE BUBBLE / GROUNDED COPY)
@@ -269,7 +274,7 @@ export default function App() {
                 bash &mdash; nuvonix-eval-sample
               </span>
             </div>
-            <div className="nx-terminal-code">
+            <div className="nx-terminal-code" tabIndex={0} role="region" aria-label="Sample command-line output">
               <div><span className="nx-code-dim">$</span> git clone https://github.com/Adith-A/nuvonix-accounting-eval-sample.git</div>
               <div><span className="nx-code-dim">$</span> cd nuvonix-accounting-eval-sample</div>
               <div><span className="nx-code-dim">$</span> python3 verify.py submissions/gold_pass_submission.json</div>
@@ -317,11 +322,12 @@ export default function App() {
               </div>
             ) : (
               <form onSubmit={handleContactSubmit} className="nx-form">
+                <Honeypot />
                 <div className="nx-form-group">
                   <label htmlFor="contact-name" className="nx-label">Your Name</label>
                   <input
                     type="text"
-                    id="contact-name"
+                    id="contact-name" autoComplete="name"
                     required
                     value={contactForm.name}
                     onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
@@ -334,7 +340,7 @@ export default function App() {
                   <label htmlFor="contact-email" className="nx-label">Work Email</label>
                   <input
                     type="email"
-                    id="contact-email"
+                    id="contact-email" autoComplete="email"
                     required
                     value={contactForm.email}
                     onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
@@ -347,7 +353,7 @@ export default function App() {
                   <label htmlFor="contact-org" className="nx-label">Organization / AI Lab (Optional)</label>
                   <input
                     type="text"
-                    id="contact-org"
+                    id="contact-org" autoComplete="organization"
                     value={contactForm.organization}
                     onChange={(e) => setContactForm({ ...contactForm, organization: e.target.value })}
                     placeholder="e.g. Enterprise AI Team"
@@ -392,11 +398,13 @@ export default function App() {
       {/* =========================================================================
           6. FOOTER
          ========================================================================= */}
+      </main>
+
       <footer className="nx-footer">
         <div className="nx-container">
           <div className="nx-footer-inner">
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <img src={logoMark} alt="Nuvonix Labs" className="nx-footer-logo-img" />
+              <img src={logoMark} alt="" className="nx-footer-logo-img" />
               <strong style={{ color: 'var(--nx-navy)', fontSize: '1.05rem', letterSpacing: '-0.02em' }}>Nuvonix Labs</strong>
             </div>
 
@@ -419,20 +427,9 @@ export default function App() {
               <a href="../" className="nx-footer-link">
                 AI Systems for Businesses
               </a>
-              <button
-                type="button"
-                className="nx-footer-link"
-                onClick={() => setLegalModalOpen('terms')}
-              >
-                Terms of Service
-              </button>
-              <button
-                type="button"
-                className="nx-footer-link"
-                onClick={() => setLegalModalOpen('privacy')}
-              >
-                Privacy Policy
-              </button>
+              <a href="../privacy/" className="nx-footer-link">Privacy Policy</a>
+              <a href="../terms/" className="nx-footer-link">Terms of Use</a>
+              <a href="../accessibility/" className="nx-footer-link">Accessibility</a>
             </nav>
           </div>
 
@@ -492,11 +489,12 @@ export default function App() {
                 </div>
               ) : (
                 <form onSubmit={handleContactSubmit} className="nx-form">
+                <Honeypot />
                   <div className="nx-form-group">
                     <label htmlFor="m-name" className="nx-label">Your Name</label>
                     <input
                       type="text"
-                      id="m-name"
+                      id="m-name" autoComplete="name"
                       required
                       value={contactForm.name}
                       onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
@@ -509,7 +507,7 @@ export default function App() {
                     <label htmlFor="m-email" className="nx-label">Work Email</label>
                     <input
                       type="email"
-                      id="m-email"
+                      id="m-email" autoComplete="email"
                       required
                       value={contactForm.email}
                       onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
@@ -522,7 +520,7 @@ export default function App() {
                     <label htmlFor="m-org" className="nx-label">Organization / Lab (Optional)</label>
                     <input
                       type="text"
-                      id="m-org"
+                      id="m-org" autoComplete="organization"
                       value={contactForm.organization}
                       onChange={(e) => setContactForm({ ...contactForm, organization: e.target.value })}
                       placeholder="e.g. AI Evaluation Team"
@@ -565,69 +563,6 @@ export default function App() {
         </div>
       )}
 
-      {/* =========================================================================
-          MODAL: LEGAL TERMS & PRIVACY
-         ========================================================================= */}
-      {legalModalOpen && (
-        <div
-          className="nx-modal-overlay"
-          onClick={() => setLegalModalOpen(null)}
-          role="presentation"
-        >
-          <div
-            className="nx-modal-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="legal-modal-title"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="nx-modal-header">
-              <h3 id="legal-modal-title" className="nx-modal-title">
-                {legalModalOpen === 'terms' ? 'Terms of Service' : 'Privacy Policy'}
-              </h3>
-              <button
-                type="button"
-                className="nx-modal-close"
-                onClick={() => setLegalModalOpen(null)}
-                aria-label="Close legal modal"
-              >
-                &times;
-              </button>
-            </div>
-            <div className="nx-modal-body" style={{ fontSize: '0.875rem', color: 'var(--nx-slate)', lineHeight: 1.6 }}>
-              {legalModalOpen === 'terms' ? (
-                <div>
-                  <h4 style={{ color: 'var(--nx-navy)', marginBottom: '8px', fontWeight: 700 }}>Task Deliverables &amp; Licensing</h4>
-                  <p style={{ marginBottom: '12px' }}>
-                    All finance and accounting tasks, deterministic answer keys, and grading rubrics created under client agreements are delivered under standard commercial licenses as defined in individual statements of work.
-                  </p>
-                  <p>
-                    All evaluation task suites undergo statutory accuracy checks against relevant GAAP/IFRS standards.
-                  </p>
-                </div>
-              ) : (
-                <div>
-                  <h4 style={{ color: 'var(--nx-navy)', marginBottom: '8px', fontWeight: 700 }}>Confidentiality &amp; Data Isolation</h4>
-                  <p style={{ marginBottom: '12px' }}>
-                    Nuvonix LLC protects client project details and evaluation specifications under commercial confidentiality protocols. Inquiries and evaluation requests are not shared with third parties.
-                  </p>
-                  <p>
-                    Contact submissions are strictly used to coordinate evaluation task scopes and communicate project updates.
-                  </p>
-                </div>
-              )}
-              <button
-                type="button"
-                className="nx-btn-primary"
-                style={{ width: '100%', marginTop: '20px' }}
-                onClick={() => setLegalModalOpen(null)}
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

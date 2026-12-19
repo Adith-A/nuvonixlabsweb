@@ -16,8 +16,8 @@ export const SITE_CSS = `
   --nx-slate-light: #64748B;
   --nx-border: #E2E8F0;
   --nx-border-hover: #CBD5E1;
-  --nx-blue: #0284C7;
-  --nx-blue-hover: #0369A1;
+  --nx-blue: #0369A1;
+  --nx-blue-hover: #075985;
   --nx-green: #10B981;
   --nx-shadow-sm: 0 1px 2px rgba(0, 31, 63, 0.04);
   --nx-shadow-md: 0 4px 14px rgba(0, 31, 63, 0.05), 0 1px 3px rgba(0, 31, 63, 0.03);
@@ -61,6 +61,26 @@ button, input, select, textarea {
 :focus-visible {
   outline: 2px solid var(--nx-blue);
   outline-offset: 2px;
+}
+
+/* Skip link: hidden until a keyboard user tabs to it */
+.nx-skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background-color: var(--nx-navy);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.nx-skip-link:focus {
+  top: 12px;
+}
+main:focus {
+  outline: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -461,7 +481,7 @@ button, input, select, textarea {
 }
 
 .nx-code-dim {
-  color: #64748B;
+  color: #94A3B8;
 }
 
 .nx-code-cyan {

@@ -1,3 +1,4 @@
+import './boot';
 import { createRoot } from 'react-dom/client';
 import ServicesPage from './ServicesPage.tsx';
 import './index.css';
