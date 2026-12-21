@@ -296,7 +296,7 @@ const CheckIcon = () => (
 const LEAKS = [
   {
     title: 'After-hours calls hit voicemail',
-    desc: 'Evenings and weekends are when many people finally make the call. Many hang up on voicemail and call the next name on the list.',
+    desc: 'Evenings and weekends are when many people finally make the call. Some hang up on voicemail and call the next name on the list.',
   },
   {
     title: 'Web forms wait hours for a reply',
@@ -304,18 +304,18 @@ const LEAKS = [
   },
   {
     title: 'Leads that don’t book are dropped',
-    desc: 'Someone asks about pricing or a consult, doesn’t book on the spot, and never hears from you again.',
+    desc: 'Someone asks about pricing or a consult, doesn’t book on the spot, and nobody follows up.',
   },
   {
     title: 'Past customers go quiet',
-    desc: 'Your list of past patients, clients and customers is full of repeat business that nobody has time to reach out to.',
+    desc: 'Your list of past patients, clients and customers may hold repeat business that nobody has time to reach out to.',
   },
 ];
 
 const FEATURES = [
   {
     title: 'AI voice receptionist',
-    desc: 'Answers every call, day or night, in your business’s name. Answers common questions, collects the details you need, and transfers to your team when a caller asks for a person.',
+    desc: 'Answers calls day or night in your business’s name, and tells callers it’s an AI assistant. Answers common questions, collects the details you need, and transfers to your team when a caller asks for a person.',
     icon: (
       <Svg>
         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -324,7 +324,7 @@ const FEATURES = [
   },
   {
     title: 'Instant text-back',
-    desc: 'Missed calls and new web inquiries get a text within a minute, so the conversation starts while the person is still interested.',
+    desc: 'Missed calls and new web inquiries get a quick text back, so the conversation starts while the person is still interested.',
     icon: (
       <Svg>
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
@@ -345,7 +345,7 @@ const FEATURES = [
   },
   {
     title: 'Follow-up until they book',
-    desc: 'Every inquiry that doesn’t book gets a planned series of texts and emails written in your voice, and stops the moment they book or reply.',
+    desc: 'People who contact you and don’t book get a planned series of texts and emails written in your voice. It stops when they book, reply or opt out.',
     icon: (
       <Svg>
         <polyline points="23 4 23 10 17 10" />
@@ -365,7 +365,7 @@ const FEATURES = [
   },
   {
     title: 'Past-customer reactivation',
-    desc: 'Campaigns to your past patients, clients or customers that bring them back for the next visit, treatment or service.',
+    desc: 'Campaigns inviting past patients, clients or customers back for their next visit, treatment or service. Sent only to people who’ve agreed to get them, with an easy opt-out.',
     icon: (
       <Svg>
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -400,6 +400,14 @@ const FAQS = [
   {
     q: 'What happens when a caller wants to talk to a real person?',
     a: 'During business hours the system transfers the call to your team. After hours it takes the details, tells the caller when to expect a call back, and alerts your staff. You decide the rules.',
+  },
+  {
+    q: 'Do callers know they’re talking to an AI?',
+    a: 'Yes. The system says it’s an AI assistant at the start of the call, and says so if the call is recorded. Callers can ask for a person at any point.',
+  },
+  {
+    q: 'Who does it text?',
+    a: 'People who contacted your business, and past customers who’ve agreed to get texts from you. Marketing texts include a way to opt out, and we stop when someone does.',
   },
   {
     q: 'Do we have to switch software?',
@@ -488,9 +496,9 @@ export default function HomePage() {
         <div className="nx-container">
           <div className="nx-hero-content">
             <span className="nx-section-kicker">Done-for-you AI systems &middot; Louisville, Southern Indiana &amp; Indianapolis</span>
-            <h1 className="nx-hero-title">An AI Front Desk That Answers Every Call, Books Every Lead and Follows Up Until They Show</h1>
+            <h1 className="nx-hero-title">An AI Front Desk That Answers Calls 24/7, Books Appointments and Follows Up</h1>
             <p className="nx-hero-sub">
-              We build and run an AI system for your business: it answers calls and texts 24/7, books appointments straight into your calendar, follows up with every inquiry and brings back past customers. One setup fee, then a monthly plan. We run it, you get the booked appointments.
+              We build and run an AI system for your business: it answers calls and texts 24/7, books appointments straight into your calendar, follows up with people who don&rsquo;t book and reaches out to past customers who&rsquo;ve agreed to hear from you. One setup fee, then a monthly plan, and we run it for you.
             </p>
             <div className="nx-hero-actions">
               <a href="#contact" className="nx-btn-primary" style={{ padding: '13px 28px', fontSize: '0.96rem' }}>
@@ -614,7 +622,7 @@ export default function HomePage() {
           <div className="nx-plans">
             <div className="nx-price-card">
               <div className="nx-price-name">Core System</div>
-              <p className="nx-price-for">Never miss a new inquiry again.</p>
+              <p className="nx-price-for">Cover the calls your team can&rsquo;t get to.</p>
               <div className="nx-price-row">
                 <span className="nx-price-from">from</span>
                 <span className="nx-price">$1,000</span>
@@ -635,7 +643,7 @@ export default function HomePage() {
             <div className="nx-price-card nx-price-card-featured">
               <span className="nx-price-tag">Most complete</span>
               <div className="nx-price-name">Full System</div>
-              <p className="nx-price-for">Answer, book, follow up and bring customers back.</p>
+              <p className="nx-price-for">Answer, book, follow up and stay in touch with past customers.</p>
               <div className="nx-price-row">
                 <span className="nx-price-from">from</span>
                 <span className="nx-price">$1,500</span>
@@ -644,7 +652,7 @@ export default function HomePage() {
               <p className="nx-setup">plus a one-time setup from $2,500</p>
               <ul className="nx-check-list">
                 <li><CheckIcon /><span>Everything in Core</span></li>
-                <li><CheckIcon /><span>Follow-up on every inquiry until they book</span></li>
+                <li><CheckIcon /><span>Follow-up with people who don&rsquo;t book, until they book or opt out</span></li>
                 <li><CheckIcon /><span>No-show recovery and rebooking</span></li>
                 <li><CheckIcon /><span>Past-customer reactivation campaigns</span></li>
                 <li><CheckIcon /><span>Monthly results report</span></li>
@@ -674,7 +682,7 @@ export default function HomePage() {
             <div className="nx-note">
               <h3 className="nx-note-title">For medical and dental practices</h3>
               <p>
-                We use AI and phone providers that sign Business Associate Agreements (HIPAA), and sign one with your practice. The system handles scheduling and inquiry details only. It is never connected to clinical records.
+                Before the system handles any patient information, we sign a HIPAA Business Associate Agreement with your practice and have one in place with each provider that touches that information. It works with contact, scheduling and inquiry details, not treatment notes or charts.
               </p>
             </div>
             <div className="nx-note">
@@ -823,6 +831,9 @@ export default function HomePage() {
                     {error}
                   </div>
                 )}
+                <p className="nx-fine-print" style={{ margin: 0 }}>
+                  We&rsquo;ll use this to reply to your request by email or phone. See our <a href="privacy/" style={{ color: 'var(--nx-blue)', textDecoration: 'underline' }}>Privacy Policy</a>.
+                </p>
                 <button type="submit" className="nx-btn-primary" style={{ width: '100%', padding: '12px', fontSize: '0.95rem' }} disabled={loading}>
                   {loading ? 'Sending...' : 'Request a Call'}
                 </button>

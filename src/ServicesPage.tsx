@@ -589,6 +589,9 @@ export default function ServicesPage() {
                     {error}
                   </div>
                 )}
+                <p className="nx-fine-print" style={{ margin: 0 }}>
+                  We&rsquo;ll use this to reply to your request by email or phone. See our <a href="../privacy/" style={{ color: 'var(--nx-blue)', textDecoration: 'underline' }}>Privacy Policy</a>.
+                </p>
                 <button type="submit" className="nx-btn-primary" style={{ width: '100%', padding: '12px', fontSize: '0.95rem' }} disabled={loading}>
                   {loading ? 'Sending...' : 'Request a Call'}
                 </button>

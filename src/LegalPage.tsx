@@ -8,7 +8,7 @@ import { SITE_CSS } from './siteStyles';
 
 export type LegalKind = 'privacy' | 'terms' | 'accessibility';
 
-const EFFECTIVE = 'December 19, 2026';
+const EFFECTIVE = 'December 21, 2026';
 
 const PAGE_CSS = `
 .nx-legal {
@@ -82,6 +82,11 @@ function Privacy() {
         This website does not use cookies, analytics, advertising pixels or tracking tools. Our fonts are served from our own site, so loading a page doesn&rsquo;t send your information to a font provider.
       </p>
 
+      <h2>Businesses we contact</h2>
+      <p>
+        We sometimes call or email businesses to introduce our services. For that, we keep business contact details from public sources, such as a company&rsquo;s own website or Google listing, along with notes from our conversations. If you&rsquo;d rather not hear from us, tell us on the call or email <Mail /> and we&rsquo;ll stop.
+      </p>
+
       <h2>How we use it</h2>
       <ul>
         <li>To reply to your inquiry and set up a call.</li>
@@ -89,7 +94,7 @@ function Privacy() {
         <li>To keep basic business records and protect the site from abuse.</li>
       </ul>
       <p>
-        We don&rsquo;t sell your personal information, share it for targeted advertising, or add you to marketing lists. We only contact you about your inquiry, by email or by phone if you gave us your number. We don&rsquo;t send marketing text messages.
+        We don&rsquo;t sell your personal information, or share it for targeted advertising. If you use a form, we only contact you about your inquiry, by email or by phone if you gave us your number. We don&rsquo;t send marketing text messages.
       </p>
 
       <h2>Who we share it with</h2>
@@ -115,7 +120,7 @@ function Privacy() {
 
       <h2>Client data</h2>
       <p>
-        This policy covers this website. Information we handle while providing services to clients, such as the calls and messages an AI system answers for a business, is governed by our written agreement with that client. For healthcare clients, that includes a HIPAA Business Associate Agreement.
+        This policy covers this website. Information we handle while providing services to clients, such as the calls and messages an AI system answers for a business, is governed by our written agreement with that client. For healthcare clients, that includes a HIPAA Business Associate Agreement, signed before we handle patient information.
       </p>
 
       <h2>Security</h2>
