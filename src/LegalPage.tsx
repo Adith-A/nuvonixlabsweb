@@ -158,7 +158,7 @@ function Terms() {
 
       <h2>Prices and services</h2>
       <p>
-        Prices shown on this site are starting prices in US dollars and are not an offer. Your actual price, scope, timeline and terms are set in a written quote and a signed agreement. If anything on this site differs from that agreement, the agreement controls. We may change our services and prices at any time.
+        Any prices shown on this site are starting prices in US dollars and are not an offer. Your actual price, scope, timeline and terms are set in a written quote and a signed agreement. If anything on this site differs from that agreement, the agreement controls. We may change our services and prices at any time.
       </p>
 
       <h2>Acceptable use</h2>

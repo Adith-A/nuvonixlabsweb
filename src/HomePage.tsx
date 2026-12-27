@@ -4,7 +4,7 @@ import Honeypot from './lib/Honeypot';
 import logoMark from './assets/logo-mark.png';
 import { SITE_CSS } from './siteStyles';
 
-// Home page (nuvonixlabs.com): done-for-you AI front-desk systems for
+// Home page (nuvonixlabs.com): done-for-you AI systems for
 // high-value local businesses, sold as a setup fee plus a monthly plan.
 // Links use relative paths so the page works on the custom domain and
 // under a GitHub Pages sub-path.
@@ -127,38 +127,11 @@ const PAGE_CSS = `
   letter-spacing: -0.02em;
 }
 .nx-price-for {
+  margin-bottom: 22px;
   font-size: 0.93rem;
   color: var(--nx-slate);
   line-height: 1.55;
   margin-top: 6px;
-}
-.nx-price-row {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin: 18px 0 4px;
-}
-.nx-price-from {
-  font-size: 0.9rem;
-  color: var(--nx-slate-light);
-  font-weight: 600;
-}
-.nx-price {
-  font-size: 2.6rem;
-  font-weight: 800;
-  color: var(--nx-navy);
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-.nx-price-unit {
-  font-size: 0.95rem;
-  color: var(--nx-slate-light);
-  font-weight: 600;
-}
-.nx-setup {
-  font-size: 0.9rem;
-  color: var(--nx-slate);
-  margin-bottom: 20px;
 }
 .nx-check-list {
   list-style: none;
@@ -314,8 +287,8 @@ const LEAKS = [
 
 const FEATURES = [
   {
-    title: 'AI voice receptionist',
-    desc: 'Answers calls day or night in your business’s name, and tells callers it’s an AI assistant. Answers common questions, collects the details you need, and transfers to your team when a caller asks for a person.',
+    title: 'Answer',
+    desc: 'Picks up calls day or night in your business’s name and tells callers it’s an AI assistant. Missed calls and web inquiries get a quick text back. Callers can ask for a person.',
     icon: (
       <Svg>
         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -323,17 +296,8 @@ const FEATURES = [
     ),
   },
   {
-    title: 'Instant text-back',
-    desc: 'Missed calls and new web inquiries get a quick text back, so the conversation starts while the person is still interested.',
-    icon: (
-      <Svg>
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-      </Svg>
-    ),
-  },
-  {
-    title: 'Booking into your calendar',
-    desc: 'Offers real open times and books consults, estimates and appointments straight into the calendar you already use.',
+    title: 'Book',
+    desc: 'Offers open times and books consults, estimates and appointments into your calendar, then sends confirmations and reminders.',
     icon: (
       <Svg>
         <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
@@ -344,8 +308,8 @@ const FEATURES = [
     ),
   },
   {
-    title: 'Follow-up until they book',
-    desc: 'People who contact you and don’t book get a planned series of texts and emails written in your voice. It stops when they book, reply or opt out.',
+    title: 'Follow up',
+    desc: 'People who ask but don’t book get a planned series of texts and emails in your voice. It stops when they book, reply or opt out. No-shows get a message to rebook.',
     icon: (
       <Svg>
         <polyline points="23 4 23 10 17 10" />
@@ -354,18 +318,8 @@ const FEATURES = [
     ),
   },
   {
-    title: 'Reminders and no-show recovery',
-    desc: 'Confirmations and reminders before each appointment, and an automatic rebooking message when someone misses one.',
-    icon: (
-      <Svg>
-        <circle cx="12" cy="12" r="10" />
-        <polyline points="12 6 12 12 16 14" />
-      </Svg>
-    ),
-  },
-  {
-    title: 'Past-customer reactivation',
-    desc: 'Campaigns inviting past patients, clients or customers back for their next visit, treatment or service. Sent only to people who’ve agreed to get them, with an easy opt-out.',
+    title: 'Bring back',
+    desc: 'Invites past patients, clients or customers back for their next visit or service. Sent only to people who’ve agreed to get messages, with an easy opt-out.',
     icon: (
       <Svg>
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -397,6 +351,10 @@ const INDUSTRIES = [
 ];
 
 const FAQS = [
+  {
+    q: 'How much does it cost?',
+    a: 'A one-time setup fee plus a monthly plan. The price depends on your call volume, the tools we connect to and which parts you need, so we quote it after a 15-minute call. You get it in writing before you decide.',
+  },
   {
     q: 'What happens when a caller wants to talk to a real person?',
     a: 'During business hours the system transfers the call to your team. After hours it takes the details, tells the caller when to expect a call back, and alerts your staff. You decide the rules.',
@@ -480,7 +438,7 @@ export default function HomePage() {
               <nav className="nx-nav-links" aria-label="Primary navigation">
                 <a href="#system" className="nx-nav-link">What It Does</a>
                 <a href="#industries" className="nx-nav-link">Who It&rsquo;s For</a>
-                <a href="#pricing" className="nx-nav-link">Pricing</a>
+                <a href="#plans" className="nx-nav-link">Plans</a>
                 <a href="#ai-labs" className="nx-nav-link">For AI Labs</a>
               </nav>
               <a href="#contact" className="nx-btn-primary">Book a Call</a>
@@ -496,9 +454,9 @@ export default function HomePage() {
         <div className="nx-container">
           <div className="nx-hero-content">
             <span className="nx-section-kicker">Done-for-you AI systems &middot; Louisville, Southern Indiana &amp; Indianapolis</span>
-            <h1 className="nx-hero-title">An AI Front Desk That Answers Calls 24/7, Books Appointments and Follows Up</h1>
+            <h1 className="nx-hero-title">AI Systems Built to Turn Inquiries Into Booked Appointments</h1>
             <p className="nx-hero-sub">
-              We build and run an AI system for your business: it answers calls and texts 24/7, books appointments straight into your calendar, follows up with people who don&rsquo;t book and reaches out to past customers who&rsquo;ve agreed to hear from you. One setup fee, then a monthly plan, and we run it for you.
+              We build and run the system that answers, books, follows up and brings people back, for practices, law firms and home-service companies. One setup fee, then a monthly plan, and we run it for you.
             </p>
             <div className="nx-hero-actions">
               <a href="#contact" className="nx-btn-primary" style={{ padding: '13px 28px', fontSize: '0.96rem' }}>
@@ -542,12 +500,12 @@ export default function HomePage() {
         <div className="nx-container">
           <div className="nx-section-header">
             <span className="nx-section-kicker">What it does</span>
-            <h2 className="nx-section-title">One System, From First Call to Booked Appointment</h2>
+            <h2 className="nx-section-title">One System, Four Jobs</h2>
             <p className="nx-section-sub">
-              Not a chat box bolted onto your website. A connected system that answers, books, follows up and reports, set up for your business and run by us every month.
+              Not a chat box bolted onto your website. A connected system built around how your business gets new customers, and run by us every month. We start with answering and booking, then add follow-up and reactivation.
             </p>
           </div>
-          <div className="nx-grid-3">
+          <div className="nx-grid-4">
             {FEATURES.map((item) => (
               <div className="nx-card" key={item.title}>
                 <div className="nx-card-icon">{item.icon}</div>
@@ -586,7 +544,7 @@ export default function HomePage() {
         <div className="nx-container">
           <div className="nx-section-header">
             <span className="nx-section-kicker">How it works</span>
-            <h2 className="nx-section-title">Live in About Two Weeks</h2>
+            <h2 className="nx-section-title">From First Call to Live System</h2>
           </div>
           <ol className="nx-steps">
             <li className="nx-step">
@@ -598,7 +556,7 @@ export default function HomePage() {
             <li className="nx-step">
               <h3 className="nx-card-title">Build and test</h3>
               <p className="nx-card-desc" style={{ marginTop: '8px' }}>
-                We set up the system on your number and calendar, write the scripts with you, and test it on realistic calls before it goes live.
+                We set up the system on your number and calendar, write the scripts with you, and test it on realistic calls before it goes live. We aim to have answering and booking live within two weeks of getting calendar access.
               </p>
             </li>
             <li className="nx-step">
@@ -611,24 +569,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Pricing */}
-      <section className="nx-section nx-section-surface" id="pricing">
+      {/* Plans */}
+      <section className="nx-section nx-section-surface" id="plans">
         <div className="nx-container">
           <div className="nx-section-header">
-            <span className="nx-section-kicker">Pricing</span>
+            <span className="nx-section-kicker">Plans</span>
             <h2 className="nx-section-title">A Setup Fee, Then a Monthly Plan</h2>
-            <p className="nx-section-sub">Exact pricing depends on call volume and what we connect to. You get a written quote after the first call.</p>
+            <p className="nx-section-sub">We quote it after a 15-minute call, based on your call volume, the tools we connect to and which parts you need. You get the price in writing before you decide.</p>
           </div>
           <div className="nx-plans">
             <div className="nx-price-card">
               <div className="nx-price-name">Core System</div>
-              <p className="nx-price-for">Cover the calls your team can&rsquo;t get to.</p>
-              <div className="nx-price-row">
-                <span className="nx-price-from">from</span>
-                <span className="nx-price">$1,000</span>
-                <span className="nx-price-unit">/ month</span>
-              </div>
-              <p className="nx-setup">plus a one-time setup from $1,500</p>
+              <p className="nx-price-for">Answer and book: cover the calls your team can&rsquo;t get to.</p>
               <ul className="nx-check-list">
                 <li><CheckIcon /><span>AI voice receptionist, 24/7</span></li>
                 <li><CheckIcon /><span>Instant text-back for missed calls and web inquiries</span></li>
@@ -643,13 +595,7 @@ export default function HomePage() {
             <div className="nx-price-card nx-price-card-featured">
               <span className="nx-price-tag">Most complete</span>
               <div className="nx-price-name">Full System</div>
-              <p className="nx-price-for">Answer, book, follow up and stay in touch with past customers.</p>
-              <div className="nx-price-row">
-                <span className="nx-price-from">from</span>
-                <span className="nx-price">$1,500</span>
-                <span className="nx-price-unit">/ month</span>
-              </div>
-              <p className="nx-setup">plus a one-time setup from $2,500</p>
+              <p className="nx-price-for">All four jobs: answer, book, follow up and bring back.</p>
               <ul className="nx-check-list">
                 <li><CheckIcon /><span>Everything in Core</span></li>
                 <li><CheckIcon /><span>Follow-up with people who don&rsquo;t book, until they book or opt out</span></li>
@@ -663,7 +609,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="nx-offer">
-            <strong>Founding clients:</strong> we&rsquo;re taking our first three clients at these starting prices, in exchange for honest feedback we can share.
+            <strong>Founding clients:</strong> our first three clients get a reduced setup fee in exchange for honest feedback we can share.
           </div>
           <p className="nx-fine-print">
             Three-month minimum, then month to month. Phone and AI usage are included up to an agreed monthly volume, set in your quote.
@@ -821,9 +767,9 @@ export default function HomePage() {
                     value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
                 </div>
                 <div className="nx-form-group">
-                  <label htmlFor="h-msg" className="nx-label">What Happens to Your Calls After Hours Today?</label>
+                  <label htmlFor="h-msg" className="nx-label">How Do You Handle New Inquiries Today?</label>
                   <textarea id="h-msg" required rows={4} className="nx-textarea" style={{ resize: 'vertical' }}
-                    placeholder="e.g. Calls go to voicemail after 5 and on weekends, and web forms get answered the next morning."
+                    placeholder="e.g. Calls go to voicemail after 5, and nobody follows up with people who ask about a consult but don&rsquo;t book."
                     value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
                 </div>
                 {error && (
@@ -855,7 +801,7 @@ export default function HomePage() {
             </a>
             <nav className="nx-footer-links" aria-label="Footer navigation">
               <a href="#system" className="nx-footer-link">What It Does</a>
-              <a href="#pricing" className="nx-footer-link">Pricing</a>
+              <a href="#plans" className="nx-footer-link">Plans</a>
               <a href="#contact" className="nx-footer-link">Book a Call</a>
               <a href="services/" className="nx-footer-link">AI Policy for Accounting Firms</a>
               <a href="#ai-labs" className="nx-footer-link">RL Environments &amp; Evals for AI Labs</a>
