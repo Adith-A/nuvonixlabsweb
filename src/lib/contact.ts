@@ -1,13 +1,16 @@
 // Contact form delivery: emails each message via Web3Forms (https://web3forms.com).
-// The access key routes submissions to contact@nuvonixlabs.com. It is public by
-// design (it can only send to that inbox), so it is safe to keep in client code.
-const WEB3FORMS_ACCESS_KEY = '729a9919-86a3-4ee0-b86a-999beb4ec785';
+// The access key decides which inbox gets the messages. It is public by design
+// (it can only send to that inbox), so it is safe to keep in client code.
+// To change the inbox, create a new key at web3forms.com for the new address.
+const WEB3FORMS_ACCESS_KEY = 'a6c9ed5e-8332-4228-a946-b5e6862cec08';
+/** The address shown across the site. */
+export const CONTACT_EMAIL = 'adith@nuvonixlabs.com';
 const ENDPOINT = 'https://api.web3forms.com/submit';
 const TIMEOUT_MS = 15000;
 
 // Basic anti-spam on the browser side. Web3Forms filters spam on its side too.
 const PAGE_LOADED_AT = Date.now();
-const MIN_FILL_MS = 3000; // a person can't fill in the form faster than this
+const MIN_FILL_MS = 3000; // faster than this is unusual, so the subject line says so
 const COOLDOWN_MS = 30000; // one message per 30 seconds from the same page
 let lastSentAt = 0;
 
@@ -15,16 +18,25 @@ let lastSentAt = 0;
 export const HONEYPOT_FIELD = 'botcheck';
 
 /**
- * True when a submission looks automated: the hidden honeypot field was
- * filled in, or the form was sent within a few seconds of the page loading.
- * Callers should show the normal success message and send nothing, so bots
- * get no signal.
+ * True when the hidden checkbox was ticked, which only a form-filling bot does.
+ * Callers show the normal success message and send nothing, so bots get no
+ * signal. Nothing else may discard a message: a real one would be lost without
+ * anyone knowing. (Don't test the box's value; an unticked checkbox still has
+ * the value "on".)
  */
 export function looksAutomated(form: HTMLFormElement | null): boolean {
-  if (Date.now() - PAGE_LOADED_AT < MIN_FILL_MS) return true;
   const trap = form?.elements.namedItem(HONEYPOT_FIELD);
-  if (trap instanceof HTMLInputElement && (trap.checked || trap.value !== '')) return true;
-  return false;
+  return trap instanceof HTMLInputElement && trap.checked;
+}
+
+/** An error whose message can be shown to the visitor as it is. */
+export class VisitorError extends Error {}
+
+/** What to tell the visitor when sending fails. */
+export function visitorMessage(err: unknown): string {
+  if (err instanceof VisitorError) return err.message;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return 'You seem to be offline. Your message is still here, so try again once you\u2019re connected.';
+  return 'We couldn\u2019t send that. Your message is still here, so you can try again or email it instead.';
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -47,12 +59,13 @@ export async function sendContactEmail(data: ContactMessage): Promise<void> {
   const message = data.message.trim().slice(0, 4096);
   const phone = (data.phone || '').trim().slice(0, 40);
   const source = (data.source || '').trim().slice(0, 80);
+  const hurried = Date.now() - PAGE_LOADED_AT < MIN_FILL_MS ? 'Possible spam: ' : '';
 
   if (!EMAIL_RE.test(email)) {
-    throw new Error('Please enter a valid email address.');
+    throw new VisitorError('That email address doesn\u2019t look right. Please check it.');
   }
   if (Date.now() - lastSentAt < COOLDOWN_MS) {
-    throw new Error('Your message was just sent. Please wait a moment before sending another.');
+    throw new VisitorError('Your last message was sent. Please wait 30 seconds before sending another.');
   }
 
   const controller = new AbortController();
@@ -68,7 +81,7 @@ export async function sendContactEmail(data: ContactMessage): Promise<void> {
       body: JSON.stringify({
         access_key: WEB3FORMS_ACCESS_KEY,
         botcheck: false,
-        subject: `${source || 'Nuvonix Labs contact form'}: ${name}${organization ? ` (${organization})` : ''}`,
+        subject: `${hurried}${source || 'Nuvonix Labs contact form'}: ${name}${organization ? ` (${organization})` : ''}`,
         from_name: 'Nuvonix Labs website',
         replyto: email,
         name,

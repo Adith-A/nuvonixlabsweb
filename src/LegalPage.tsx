@@ -1,5 +1,6 @@
 import React from 'react';
-import logoMark from './assets/logo-mark.png';
+import Logo from './Logo';
+import { EmailLink } from './lib/ContactForm';
 import { SITE_CSS } from './siteStyles';
 
 // Privacy Policy, Terms of Use and Accessibility Statement.
@@ -61,7 +62,7 @@ const PAGE_CSS = `
 }
 `;
 
-const Mail = () => <a href="mailto:contact@nuvonixlabs.com">contact@nuvonixlabs.com</a>;
+const Mail = () => <EmailLink className="" />;
 
 function Privacy() {
   return (
@@ -158,7 +159,7 @@ function Terms() {
 
       <h2>Prices and services</h2>
       <p>
-        Prices shown on this site are starting prices in US dollars and are not an offer. Your actual price, scope, timeline and terms are set in a written quote and a signed agreement. If anything on this site differs from that agreement, the agreement controls. We may change our services and prices at any time.
+        Any prices shown on this site are starting prices in US dollars and are not an offer. Your actual price, scope, timeline and terms are set in a written quote and a signed agreement. If anything on this site differs from that agreement, the agreement controls. We may change our services and prices at any time.
       </p>
 
       <h2>Acceptable use</h2>
@@ -256,8 +257,7 @@ export default function LegalPage({ kind }: { kind: LegalKind }) {
         <div className="nx-container">
           <div className="nx-header-inner">
             <a href="../" className="nx-brand" aria-label="Nuvonix Labs home">
-              <img src={logoMark} alt="" className="nx-logo-img" />
-              <span>Nuvonix Labs</span>
+              <Logo />
             </a>
             <div className="nx-nav-group">
               <a href="../#contact" className="nx-btn-primary">Book a Call</a>
@@ -278,8 +278,7 @@ export default function LegalPage({ kind }: { kind: LegalKind }) {
         <div className="nx-container">
           <div className="nx-footer-inner">
             <a href="../" style={{ display: 'flex', alignItems: 'center', gap: '10px' }} aria-label="Nuvonix Labs home">
-              <img src={logoMark} alt="" className="nx-footer-logo-img" />
-              <strong style={{ color: 'var(--nx-navy)', fontSize: '1.05rem', letterSpacing: '-0.02em' }}>Nuvonix Labs</strong>
+              <Logo />
             </a>
             <nav className="nx-footer-links" aria-label="Footer navigation">
               <a href="../" className="nx-footer-link">Home</a>
@@ -290,7 +289,7 @@ export default function LegalPage({ kind }: { kind: LegalKind }) {
           </div>
           <div className="nx-footer-bottom">
             <span>&copy; 2026 Nuvonix LLC. All rights reserved.</span>
-            <span>Direct Email: <a href="mailto:contact@nuvonixlabs.com" style={{ color: 'var(--nx-navy)', fontWeight: 600, textDecoration: 'underline' }}>contact@nuvonixlabs.com</a></span>
+            <span>Direct Email: <EmailLink className="nx-direct-link" /></span>
           </div>
         </div>
       </footer>
