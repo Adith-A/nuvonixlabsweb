@@ -23,7 +23,7 @@ const PARTS = [
   {
     id: 'grader', name: 'Grader', file: 'verify.py',
     title: 'It rebuilds the books and ignores the story',
-    text: 'The grader posts the model’s journal entries to a fresh ledger and compares the result with the answer key. It returns 1 or 0, ready for a training loop. It needs Python 3.8 or later and nothing else.',
+    text: 'The grader posts the model’s journal entries to a fresh ledger and compares the result with the answer key. The score is 1 or 0, ready for a training loop. It needs Python 3.8 or later and nothing else.',
     code: 'python3 verify.py path/to/agent_output.json\necho "reward=$(( $? == 0 ? 1 : 0 ))"',
   },
 ];
