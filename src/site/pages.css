@@ -114,6 +114,7 @@
 .tf figure { min-width: 0; display: flex; flex-direction: column; background: var(--nx-navy); color: #fff; }
 .tf figcaption { padding: 17px clamp(20px, 2.4vw, 36px); border-bottom: 1px solid rgba(255,255,255,.2); font-size: .94rem; font-weight: 600; color: #CDEBFF; }
 .tf pre { flex: 1; display: flex; align-items: center; overflow-x: auto; padding: 26px clamp(20px, 2.4vw, 36px); font-family: var(--nx-font-mono); font-size: clamp(.86rem, 1.05vw, 1.06rem); line-height: 1.85; }
+.tf code { font-family: inherit; }
 .tf pre:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 
 /* Legal pages */
