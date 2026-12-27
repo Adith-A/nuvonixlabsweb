@@ -1,11 +1,14 @@
-import React, { useState } from 'react';
-import ContactForm, { EmailLink, type Field } from './lib/ContactForm';
-import Logo from './Logo';
-import { SITE_CSS } from './siteStyles';
+import { useState } from 'react';
+import ContactForm, { type Field } from './lib/ContactForm';
+import { prefersReducedMotion } from './home/useMotion';
+import { ContactSection, Shell, Tick } from './site/Shell';
+import PageHero from './site/PageHero';
+import AccessDemo from './site/AccessDemo';
+import Blades from './site/Blades';
+import PolicyCheck from './site/PolicyCheck';
+import './site/pages.css';
 
-// Small-business services page: nuvonixlabs.com/services/
-// Links use relative paths ("../" = home) so the page works both on the custom
-// domain and under a GitHub Pages sub-path.
+// Small-firm services page: nuvonixlabs.com/services/
 
 const SOURCE_URL = 'https://financial-cents.com/?p=39931';
 const FIELDS: Field[] = [
@@ -15,529 +18,139 @@ const FIELDS: Field[] = [
   { key: 'phone', label: 'Phone (Optional)', placeholder: '(765) 555-0123', optional: true },
   { key: 'message', label: 'What Would You Like Help With?', placeholder: 'e.g. We have 8 staff on Microsoft 365 and want to start using Copilot safely.', rows: 4 },
 ];
-
-const PAGE_CSS = `
-.nx-stat {
-  font-size: clamp(2.2rem, 4vw, 2.8rem);
-  font-weight: 800;
-  color: var(--nx-navy);
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-.nx-stat-word {
-  font-size: 1.5rem;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  padding-top: 0.35rem;
-}
-.nx-source {
-  margin-top: 28px;
-  text-align: center;
-  font-size: 0.82rem;
-  color: var(--nx-slate-light);
-}
-.nx-source a {
-  color: var(--nx-blue);
-  text-decoration: underline;
-}
-.nx-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-}
-.nx-test-note {
-  margin-top: 28px;
-  padding: 18px 22px;
-  border-radius: 10px;
-  background-color: #F0F7FF;
-  border: 1px solid #DCEBFA;
-  color: var(--nx-navy);
-  font-size: 0.95rem;
-  line-height: 1.6;
-  text-align: center;
-}
-.nx-steps {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-  counter-reset: nxstep;
-}
-.nx-step {
-  counter-increment: nxstep;
-  background-color: var(--nx-white);
-  border: 1px solid var(--nx-border);
-  border-radius: 12px;
-  padding: 28px 26px;
-}
-.nx-step::before {
-  content: counter(nxstep);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background-color: var(--nx-navy);
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 0.95rem;
-  margin-bottom: 14px;
-}
-.nx-price-card {
-  max-width: 640px;
-  margin: 0 auto;
-  background-color: #ffffff;
-  border: 1px solid var(--nx-border);
-  border-radius: 14px;
-  padding: 40px;
-  box-shadow: var(--nx-shadow-md);
-}
-.nx-price-name {
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: var(--nx-navy);
-  letter-spacing: -0.02em;
-}
-.nx-price-row {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin: 10px 0 18px;
-}
-.nx-price {
-  font-size: 3rem;
-  font-weight: 800;
-  color: var(--nx-navy);
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-.nx-price-unit {
-  font-size: 0.95rem;
-  color: var(--nx-slate-light);
-  font-weight: 600;
-}
-.nx-offer {
-  padding: 12px 16px;
-  border-radius: 8px;
-  background-color: #ECFDF5;
-  border: 1px solid #A7F3D0;
-  color: #065F46;
-  font-size: 0.93rem;
-  line-height: 1.55;
-  margin-bottom: 22px;
-}
-.nx-check-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 22px;
-}
-.nx-check-list li {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  font-size: 0.95rem;
-  color: var(--nx-slate);
-  line-height: 1.55;
-}
-.nx-check-list svg {
-  flex-shrink: 0;
-  margin-top: 3px;
-  color: var(--nx-green);
-}
-.nx-fine-print {
-  font-size: 0.85rem;
-  color: var(--nx-slate-light);
-  line-height: 1.55;
-  margin-top: 16px;
-}
-.nx-note {
-  max-width: 820px;
-  margin: 0 auto;
-  padding: 24px 28px;
-  border-radius: 10px;
-  background-color: var(--nx-surface);
-  border: 1px solid var(--nx-border);
-  border-left: 4px solid var(--nx-blue);
-}
-.nx-note-title {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--nx-navy);
-  margin-bottom: 6px;
-}
-.nx-note p {
-  font-size: 0.95rem;
-  color: var(--nx-slate);
-  line-height: 1.65;
-}
-@media (max-width: 820px) {
-  .nx-grid-2,
-  .nx-steps {
-    grid-template-columns: 1fr;
-  }
-  .nx-price-card {
-    padding: 28px 22px;
-  }
-  .nx-hero {
-    padding: 72px 0 64px;
-  }
-  .nx-section {
-    padding: 72px 0;
-  }
-}
-`;
-
-const CheckIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-    <polyline points="20 6 9 17 4 12" />
-  </svg>
-);
-
 const INCLUDED = [
-  {
-    title: 'A one-page AI policy',
-    desc: 'Which AI tools your staff may use, what client information can and can’t go into them, and who to ask when unsure. Plain English, written for your office.',
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-        <polyline points="14 2 14 8 20 8" />
-        <line x1="16" y1="13" x2="8" y2="13" />
-        <line x1="16" y1="17" x2="8" y2="17" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Microsoft 365 permissions check',
-    desc: 'We review sharing settings, groups and file access so an AI assistant can’t surface files people shouldn’t see, and fix what we find with your approval.',
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-      </svg>
-    ),
-  },
-  {
-    title: 'One AI tool, set up safely',
-    desc: 'Microsoft 365 Copilot Business, ChatGPT Business or Claude Team, set up with business accounts and data controls instead of personal logins.',
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <circle cx="12" cy="12" r="3" />
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-      </svg>
-    ),
-  },
-  {
-    title: 'One-hour staff training',
-    desc: 'A hands-on session on good uses, what to avoid and how to follow the policy, on site in Greater Lafayette or on a video call.',
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-      </svg>
-    ),
-  },
+  { t: 'A one-page AI policy', d: 'Which AI tools your staff may use, what client information can and can’t go into them, and who to ask when unsure. In plain English, for your office.' },
+  { t: 'A Microsoft 365 permissions check', d: 'We review sharing settings, groups and file access, and fix what we find with your approval.' },
+  { t: 'One AI tool, set up safely', d: 'Microsoft 365 Copilot, ChatGPT or Claude, on business accounts with data controls instead of personal logins.' },
+  { t: 'One hour of staff training', d: 'Good uses, what to avoid and how to follow the policy, at your office in Greater Lafayette or on a video call.' },
 ];
-
-const MORE_SERVICES = [
-  {
-    title: 'Automations & AI agents',
-    desc: 'Take one repetitive job off your team’s plate: sorting the inbox and drafting replies, pulling invoice and receipt data into your books, or sending appointment reminders and follow-ups. Built on tools like Zapier, Make or n8n with an AI model, and tested on your real tasks before it goes live.',
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <polyline points="16 3 21 3 21 8" />
-        <line x1="4" y1="20" x2="21" y2="3" />
-        <polyline points="21 16 21 21 16 21" />
-        <line x1="15" y1="15" x2="21" y2="21" />
-        <line x1="4" y1="4" x2="9" y2="9" />
-      </svg>
-    ),
-  },
-  {
-    title: 'An AI assistant for your website',
-    desc: 'A chat assistant that answers common customer questions from your own information, collects details or booking requests, and hands off to a person when it should.',
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-      </svg>
-    ),
-  },
-  {
-    title: 'New or refreshed websites',
-    desc: 'A fast, mobile-friendly site that’s easy to update, with clear service pages and a contact form that reaches your inbox. Starting from scratch or fixing an outdated one.',
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-        <line x1="8" y1="21" x2="16" y2="21" />
-        <line x1="12" y1="17" x2="12" y2="21" />
-      </svg>
-    ),
-  },
+const STEPS = [
+  { t: 'We talk for 15 minutes', d: 'We learn how your office works, which tools you use and what you want AI to help with. Free, no obligation.' },
+  { t: 'We set it up and test it', d: 'Policy draft, permissions review and tool setup, with check-ins so nothing changes without your OK. We try the tool on a few of your real, non-sensitive tasks and show you the results before anything goes live.' },
+  { t: 'We train your team and hand it over', d: 'Staff training, a short written summary of what changed, and ongoing support if you want it.' },
+];
+const SETUP = ['One-page AI policy for your office', 'Microsoft 365 permissions check and fixes', 'One AI tool with business accounts and data controls', 'One-hour staff training', 'A test on your own tasks before anything goes live'];
+const SUPPORT = ['Answers when questions come up', 'New AI workflows for your team', 'Policy updates as tools and rules change'];
+const MORE = [
+  { t: 'AI systems that answer and book', d: 'Our main work: a system that answers calls and texts, books appointments, follows up and brings people back, run for you every month.', href: '../', link: 'See how it works' },
+  { t: 'Automations and AI agents', d: 'Take one repetitive job off your team: sorting the inbox and drafting replies, pulling invoices and receipts into your books, or chasing missing client paperwork. Tested on your real tasks before it goes live.' },
+  { t: 'New or refreshed websites', d: 'A fast site that works well on phones and is easy to update, with clear service pages and a contact form that reaches your inbox.' },
 ];
 
 export default function ServicesPage() {
+  const [paused, setPaused] = useState(prefersReducedMotion);
   return (
-    <div className="nx-app">
-      <style>{SITE_CSS + PAGE_CSS}</style>
-      <a href="#main" className="nx-skip-link">Skip to main content</a>
+    <Shell
+      nav={[{ href: '#included', label: 'What’s Included' }, { href: '#how', label: 'How It Works' }, { href: '#pricing', label: 'Pricing' }, { href: '../', label: 'AI Systems' }]}
+      cta={{ href: '#contact', label: 'Book a Call' }}
+      paused={paused}
+    >
+      <PageHero
+        badge="For small firms in Indiana"
+        title="Use AI at your firm without risking client data"
+        sub="We write your AI policy, check who can open what in Microsoft 365, set up one AI tool safely and train your staff."
+        actions={(
+          <>
+            <a href="#contact" className="gx-btn gx-btn-dark">Book a 15-Minute Call</a>
+            <a href="#included" className="gx-btn-text">See what&rsquo;s included</a>
+          </>
+        )}
+        paused={paused}
+        onTogglePause={() => setPaused((v) => !v)}
+      >
+        <AccessDemo />
+      </PageHero>
 
-      {/* Header */}
-      <header className="nx-header">
-        <div className="nx-container">
-          <div className="nx-header-inner">
-            <a href="../" className="nx-brand" aria-label="Nuvonix Labs home">
-              <Logo />
-            </a>
-            <div className="nx-nav-group">
-              <nav className="nx-nav-links" aria-label="Primary navigation">
-                <a href="../" className="nx-nav-link">Home</a>
-                <a href="#included" className="nx-nav-link">What&rsquo;s Included</a>
-                <a href="#pricing" className="nx-nav-link">Pricing</a>
-                <a href="#more" className="nx-nav-link">Automations &amp; Websites</a>
-              </nav>
-              <a href="#contact" className="nx-btn-primary">Book a Call</a>
-            </div>
+      <section className="gx-wrap sp-why" id="why">
+        <h2>Your team is already using AI. The rules come later.</h2>
+        <div>
+          <Blades n={95}>of accounting and bookkeeping firms surveyed use or are exploring AI</Blades>
+          <Blades n={13}>of the firms using it have a formal, written AI policy</Blades>
+          <p className="sp-source">Source: Financial Cents, <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">State of AI in Accounting &amp; Bookkeeping 2026</a>, a survey of 486 accounting and bookkeeping professionals.</p>
+        </div>
+      </section>
+
+      <section className="sp-tint" id="included">
+        <div className="gx-wrap gx-labs">
+          <div className="gx-labs-copy">
+            <h2>What&rsquo;s included</h2>
+            <dl>{INCLUDED.map((x) => <div key={x.t}><dt>{x.t}</dt><dd>{x.d}</dd></div>)}</dl>
+          </div>
+          <PolicyCheck />
+        </div>
+      </section>
+
+      <section className="gx-how is-white" id="how">
+        <div className="gx-wrap">
+          <h2>Three steps, <br />about two weeks</h2>
+          <ol>{STEPS.map((s) => <li key={s.t}><h3>{s.t}</h3><p>{s.d}</p></li>)}</ol>
+        </div>
+      </section>
+
+      <section className="gx-wrap gx-plans sp-plans" id="pricing">
+        <div className="gx-head">
+          <h2>One fixed price, <br />quoted first</h2>
+          <p>We quote your setup in writing after a 15-minute call. No work starts until you&rsquo;ve seen the price and said yes.</p>
+        </div>
+        <div className="gx-plan-grid">
+          <div className="gx-plan">
+            <h3>AI Policy &amp; Secure Setup</h3>
+            <p>Everything your office needs to start using AI safely.</p>
+            <ul>{SETUP.map((c) => <li key={c}><Tick />{c}</li>)}</ul>
+            <a href="#contact" className="gx-btn gx-btn-dark">Get a quote for setup</a>
+          </div>
+          <div className="gx-plan gx-plan-full">
+            <h3>Ongoing Support</h3>
+            <p>Optional, billed monthly, once your setup is done.</p>
+            <ul>{SUPPORT.map((c) => <li key={c}><Tick />{c}</li>)}</ul>
+            <a href="#contact" className="gx-btn gx-btn-lime">Ask about support</a>
           </div>
         </div>
-      </header>
+        <div className="gx-plan-notes">
+          <p><strong>Founding clients:</strong> our first two client firms get a reduced price in exchange for honest feedback we can share.</p>
+          <p>Software subscriptions, such as Microsoft 365 or Copilot licenses, are billed by the vendor and aren&rsquo;t included.</p>
+        </div>
+      </section>
 
-      <main id="main">
-
-      {/* Hero */}
-      <section className="nx-hero" id="hero">
-        <div className="nx-container">
-          <div className="nx-hero-content">
-            <span className="nx-section-kicker">For small businesses in Indiana</span>
-            <h1 className="nx-hero-title">Use AI at Your Firm Without Putting Client Data at Risk</h1>
-            <p className="nx-hero-sub">
-              A fixed-price setup for small accounting, bookkeeping and professional offices on Microsoft 365: a written AI policy, a permissions check, one AI tool set up safely, and staff training. Done in about two weeks.
-            </p>
-            <div className="nx-hero-actions">
-              <a href="#contact" className="nx-btn-primary" style={{ padding: '13px 28px', fontSize: '0.96rem' }}>
-                <span>Book a 15-Minute Call</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </a>
-              <a href="#included" className="nx-btn-secondary" style={{ padding: '12px 26px', fontSize: '0.96rem' }}>
-                See What&rsquo;s Included
-              </a>
-            </div>
+      <section className="gx-privacy" id="care">
+        <div className="gx-wrap">
+          <h2>Careful with your clients&rsquo; information</h2>
+          <div>
+            <h3>If you prepare tax returns</h3>
+            <p>Federal rules (IRC &sect;7216) can require a client&rsquo;s signed consent before tax return information is shared with an AI provider. Our policies keep that data out of AI tools unless your firm has the consent in place.</p>
+          </div>
+          <div>
+            <h3>Where our advice stops</h3>
+            <p>We aren&rsquo;t attorneys or CPAs. We flag the question, and your firm and its advisers decide.</p>
           </div>
         </div>
       </section>
 
-      {/* Why now */}
-      <section className="nx-section nx-section-surface" id="why">
-        <div className="nx-container">
-          <div className="nx-section-header">
-            <span className="nx-section-kicker">Why now</span>
-            <h2 className="nx-section-title">Your Team Is Already Using AI. The Rules Usually Come Later.</h2>
-          </div>
-          <div className="nx-grid-3">
-            <div className="nx-card">
-              <div className="nx-stat">95%</div>
-              <p className="nx-card-desc">of accounting and bookkeeping firms are already using or exploring AI tools.</p>
-            </div>
-            <div className="nx-card">
-              <div className="nx-stat">90%</div>
-              <p className="nx-card-desc">have no written AI policy saying what client information can go into those tools.</p>
-            </div>
-            <div className="nx-card">
-              <div className="nx-stat nx-stat-word">Permissions come first</div>
-              <p className="nx-card-desc">AI assistants like Microsoft 365 Copilot can surface any file a person already has access to, so loose sharing settings get exposed fast.</p>
-            </div>
-          </div>
-          <p className="nx-source">
-            Figures: Financial Cents, <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">State of AI in Accounting &amp; Bookkeeping 2026</a> (survey of 486 firms).
-          </p>
+      <section className="gx-wrap gx-labs" id="more">
+        <div className="gx-labs-copy">
+          <h2>Need more than a setup?</h2>
+          <p>We build for small businesses of any kind. We scope each project on a free 15-minute call and quote it before any work starts.</p>
         </div>
+        <dl>
+          {MORE.map((x) => (
+            <div key={x.t}><dt>{x.t}</dt><dd>{x.d}{x.href && <> <a href={x.href} className="nx-text-link">{x.link}</a></>}</dd></div>
+          ))}
+        </dl>
       </section>
 
-      {/* What's included */}
-      <section className="nx-section" id="included">
-        <div className="nx-container">
-          <div className="nx-section-header">
-            <span className="nx-section-kicker">What&rsquo;s included</span>
-            <h2 className="nx-section-title">AI Policy &amp; Secure Setup</h2>
-            <p className="nx-section-sub">One fixed scope, delivered in about two weeks, mostly remotely.</p>
-          </div>
-          <div className="nx-grid-2">
-            {INCLUDED.map((item) => (
-              <div className="nx-card" key={item.title}>
-                <div className="nx-card-icon">{item.icon}</div>
-                <h3 className="nx-card-title">{item.title}</h3>
-                <p className="nx-card-desc">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-          <p className="nx-test-note">
-            Before anything goes live, we test the tool on a few of your real, non-sensitive tasks and show you the results, so you can see that it works for your office.
-          </p>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="nx-section nx-section-surface" id="how">
-        <div className="nx-container">
-          <div className="nx-section-header">
-            <span className="nx-section-kicker">How it works</span>
-            <h2 className="nx-section-title">Three Steps, No Surprises</h2>
-          </div>
-          <ol className="nx-steps">
-            <li className="nx-step">
-              <h3 className="nx-card-title">15-minute call</h3>
-              <p className="nx-card-desc" style={{ marginTop: '8px' }}>
-                We learn how your office works, which tools you use and what you want AI to help with. Free, no obligation.
-              </p>
-            </li>
-            <li className="nx-step">
-              <h3 className="nx-card-title">Setup, about two weeks</h3>
-              <p className="nx-card-desc" style={{ marginTop: '8px' }}>
-                Policy draft, permissions review and tool setup, with check-ins so nothing changes without your OK.
-              </p>
-            </li>
-            <li className="nx-step">
-              <h3 className="nx-card-title">Training and handover</h3>
-              <p className="nx-card-desc" style={{ marginTop: '8px' }}>
-                Staff training, a short written summary of what changed, and optional monthly support.
-              </p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      {/* Pricing */}
-      <section className="nx-section" id="pricing">
-        <div className="nx-container">
-          <div className="nx-section-header">
-            <span className="nx-section-kicker">Pricing</span>
-            <h2 className="nx-section-title">One Fixed Price</h2>
-          </div>
-          <div className="nx-price-card">
-            <div className="nx-price-name">AI Policy &amp; Secure Setup</div>
-            <div className="nx-price-row">
-              <span className="nx-price">$1,500</span>
-              <span className="nx-price-unit">fixed price</span>
-            </div>
-            <div className="nx-offer">
-              <strong>Founding-client offer:</strong> $750 for our first two client firms, in exchange for honest feedback we can share.
-            </div>
-            <ul className="nx-check-list">
-              <li><CheckIcon /><span>One-page AI policy for your office</span></li>
-              <li><CheckIcon /><span>Microsoft 365 permissions check and fixes, with your approval</span></li>
-              <li><CheckIcon /><span>One AI tool set up with business accounts and data controls</span></li>
-              <li><CheckIcon /><span>One-hour staff training, on site or by video</span></li>
-              <li><CheckIcon /><span>A test on your own tasks before anything goes live</span></li>
-            </ul>
-            <a href="#contact" className="nx-btn-primary" style={{ width: '100%', padding: '13px', fontSize: '0.96rem' }}>
-              Book a 15-Minute Call
-            </a>
-            <p className="nx-fine-print">
-              Optional monthly support from $300/month: questions, new AI workflows and policy updates. Software subscriptions, such as Microsoft 365 or Copilot licenses, are billed by the vendor and are not included.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Automations, agents & websites */}
-      <section className="nx-section nx-section-surface" id="more">
-        <div className="nx-container">
-          <div className="nx-section-header">
-            <span className="nx-section-kicker">For any small business</span>
-            <h2 className="nx-section-title">Automations, AI Agents &amp; Websites</h2>
-            <p className="nx-section-sub">
-              Not an accounting firm? We also build practical tools for small businesses of any kind. Each project is scoped on a free 15-minute call and quoted at a fixed price before any work starts.
-            </p>
-          </div>
-          <div className="nx-grid-3">
-            {MORE_SERVICES.map((item) => (
-              <div className="nx-card" key={item.title}>
-                <div className="nx-card-icon">{item.icon}</div>
-                <h3 className="nx-card-title">{item.title}</h3>
-                <p className="nx-card-desc">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-          <div style={{ textAlign: 'center', marginTop: 36 }}>
-            <a href="#contact" className="nx-btn-primary" style={{ padding: '13px 28px', fontSize: '0.96rem' }}>
-              Tell Us What You Need
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* After setup + tax-data note */}
-      <section className="nx-section">
-        <div className="nx-container">
-          <div className="nx-note" id="after-setup" style={{ marginBottom: 20 }}>
-            <h3 className="nx-note-title">For accounting firms: automations after setup</h3>
-            <p>
-              Once your policy and tools are in place, we can automate the repetitive work your team wants off its plate first, such as sorting client documents, drafting engagement letters or chasing missing paperwork. Each one is scoped and quoted separately and tested on your own tasks before it goes live, inside the rules your AI policy sets.
-            </p>
-          </div>
-          <div className="nx-note">
-            <h3 className="nx-note-title">A note for firms that prepare tax returns</h3>
-            <p>
-              Federal rules (IRC &sect;7216) can require a client&rsquo;s signed consent before tax return information is shared with an AI provider. Our policies keep tax return data out of AI tools unless your firm has that consent in place. We aren&rsquo;t attorneys or CPAs: we flag the question, and your firm and its advisers decide.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section className="nx-section nx-section-surface" id="contact">
-        <div className="nx-container">
-          <div className="nx-section-header">
-            <span className="nx-section-kicker">Get started</span>
-            <h2 className="nx-section-title">Book a 15-Minute Call</h2>
-            <p className="nx-section-sub">
-              Tell us a little about your office and we&rsquo;ll email you to find a time. Serving Greater Lafayette and Indianapolis, in person or remote. Prefer email? Write to{' '}
-              <EmailLink />.
-            </p>
-          </div>
-
-          <div className="nx-contact-card">
-            <ContactForm
-              id="s" fields={FIELDS} source="Small business services inquiry" submit="Request a Call"
-              note={<>We&rsquo;ll use this to reply to your request by email or phone. See our <a href="../privacy/" className="nx-text-link">Privacy Policy</a>.</>}
-              done={{ title: 'Request Received', text: (name, email) => <>Thanks, {name}. We&rsquo;ll email you at {email} to set up a time.</> }}
-              again="Send Another Request"
-            />
-          </div>
-        </div>
-      </section>
-
-      </main>
-
-      {/* Footer */}
-      <footer className="nx-footer">
-        <div className="nx-container">
-          <div className="nx-footer-inner">
-            <a href="../" style={{ display: 'flex', alignItems: 'center', gap: '10px' }} aria-label="Nuvonix Labs home">
-              <Logo />
-            </a>
-            <nav className="nx-footer-links" aria-label="Footer navigation">
-              <a href="../" className="nx-footer-link">Home</a>
-              <a href="#included" className="nx-footer-link">What&rsquo;s Included</a>
-              <a href="#pricing" className="nx-footer-link">Pricing</a>
-              <a href="#contact" className="nx-footer-link">Book a Call</a>
-              <a href="../privacy/" className="nx-footer-link">Privacy Policy</a>
-              <a href="../terms/" className="nx-footer-link">Terms of Use</a>
-              <a href="../accessibility/" className="nx-footer-link">Accessibility</a>
-            </nav>
-          </div>
-          <div className="nx-footer-bottom">
-            <span>&copy; 2026 Nuvonix LLC. All rights reserved.</span>
-            <span>Direct Email: <EmailLink className="nx-direct-link" /></span>
-          </div>
-        </div>
-      </footer>
-    </div>
+      <ContactSection
+        title="Let’s set it up right"
+        form={(
+          <ContactForm
+            id="s" fields={FIELDS} source="Small business services inquiry" submit="Request a Call"
+            note={<>We&rsquo;ll use this to reply to your request by email or phone. See our <a href="../privacy/" className="nx-text-link">Privacy Policy</a>.</>}
+            done={{ title: 'Request Received', text: (name, email) => <>Thanks, {name}. We&rsquo;ll email you at {email} to set up a time.</> }}
+            again="Send Another Request"
+          />
+        )}
+      >
+        <p>Tell us a little about your office and we&rsquo;ll email you to find a time. We serve Greater Lafayette and Indianapolis, in person or remote.</p>
+      </ContactSection>
+    </Shell>
   );
 }

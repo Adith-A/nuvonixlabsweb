@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import GrassField from './GrassField';
-import { prefersReducedMotion } from './useMotion';
+import { PauseButton } from '../site/Shell';
 import WorkflowBoard from './WorkflowBoard';
 
 const BUILT_FOR = ['Dental & implants', 'Plastic surgery & med spas', 'Injury & law firms', 'HVAC & roofing'];
@@ -51,15 +51,8 @@ export default function Hero({ paused, onTogglePause }: { paused: boolean; onTog
         <ul className="gx-built" aria-label="Built for">
           {BUILT_FOR.map((b) => <li key={b}>{b}</li>)}
         </ul>
-        <button type="button" className="gx-pause" aria-pressed={paused} onClick={onTogglePause}>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d={paused ? 'M7 4l13 8-13 8z' : 'M6 4h4v16H6zM14 4h4v16h-4z'} fill="currentColor" />
-          </svg>
-          {paused ? 'Play motion' : 'Pause motion'}
-        </button>
+        <PauseButton paused={paused} onToggle={onTogglePause} />
       </div>
     </section>
   );
 }
-
-export { prefersReducedMotion };

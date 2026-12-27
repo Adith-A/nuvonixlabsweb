@@ -1,14 +1,11 @@
-import { useEffect, useState } from 'react';
-import ContactForm, { EmailLink, type Field } from './lib/ContactForm';
-import Logo from './Logo';
-import { SITE_CSS } from './siteStyles';
+import { useState } from 'react';
+import ContactForm, { type Field } from './lib/ContactForm';
+import { ContactSection, Shell, Tick } from './site/Shell';
 import Hero from './home/Hero';
 import UseCases from './home/UseCases';
 import Night from './home/Night';
 import Examples from './home/Examples';
-import SiteFooter from './home/SiteFooter';
 import { prefersReducedMotion } from './home/useMotion';
-import './home/home.css';
 
 // Home page (nuvonixlabs.com): done-for-you AI systems for
 // high-value local businesses, sold as a setup fee plus a monthly plan.
@@ -40,10 +37,6 @@ const STEPS = [
 
 const CORE = ['AI voice receptionist, 24/7', 'Instant text-back for missed calls and web inquiries', 'Booking into your calendar', 'Appointment reminders', 'Monthly review and tuning'];
 const FULL = ['Follow-up with people who don\u2019t book, until they book or opt out', 'No-show recovery and rebooking', 'Past-customer reactivation campaigns', 'Monthly results report'];
-
-const Tick = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-);
 
 const FAQS = [
   {
@@ -78,36 +71,14 @@ const FAQS = [
 
 export default function HomePage() {
   const [paused, setPaused] = useState(prefersReducedMotion);
-  const [solid, setSolid] = useState(false);
-
-  // The header is clear over the hero and turns white once it has scrolled by.
-  useEffect(() => {
-    const hero = document.getElementById('hero');
-    if (!hero) return;
-    const io = new IntersectionObserver(([e]) => setSolid(!e.isIntersecting), { rootMargin: '-68px 0px 0px 0px' });
-    io.observe(hero);
-    return () => io.disconnect();
-  }, []);
 
   return (
-    <div className="nx-app gx">
-      <style>{SITE_CSS}</style>
-      <a href="#main" className="nx-skip-link">Skip to main content</a>
-
-      <header className={`gx-nav${solid ? ' is-solid' : ''}`}>
-        <div className="gx-nav-in">
-          <a href="./" className="gx-logo" aria-label="Nuvonix Labs home"><Logo /></a>
-          <nav className="gx-links-nav" aria-label="Primary navigation">
-            <a href="#system">What It Does</a>
-            <a href="#industries">Who It&rsquo;s For</a>
-            <a href="#plans">Plans</a>
-            <a href="#ai-labs">For AI Labs</a>
-          </nav>
-          <a href="#contact" className="gx-btn gx-btn-light gx-nav-btn">Book a Call</a>
-        </div>
-      </header>
-
-      <main id="main">
+    <Shell
+      root=""
+      nav={[{ href: '#system', label: 'What It Does' }, { href: '#industries', label: 'Who It\u2019s For' }, { href: '#plans', label: 'Plans' }, { href: '#ai-labs', label: 'For AI Labs' }]}
+      cta={{ href: '#contact', label: 'Book a Call' }}
+      paused={paused}
+    >
         <Hero paused={paused} onTogglePause={() => setPaused((v) => !v)} />
         <UseCases paused={paused} />
         <Night paused={paused} />
@@ -173,7 +144,7 @@ export default function HomePage() {
           <div className="gx-labs-copy">
             <span className="gx-pill-tag"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" /></svg></span>For AI labs</span>
             <h2>Finance and accounting RL environments and evaluations</h2>
-            <p>We also build expert-written finance and accounting tasks for teams training and evaluating frontier models: realistic multi-file scenarios, deterministic answer keys and automated graders that score a model against verified ground truth.</p>
+            <p>We also build finance and accounting tasks for teams training and evaluating frontier models: realistic multi-file scenarios, deterministic answer keys and automated graders that score a model against verified ground truth.</p>
             <div className="gx-labs-links">
               <a href="eval/" className="gx-btn gx-btn-dark">See the AI Lab Offer</a>
               <a href="https://github.com/Adith-A/nuvonix-accounting-eval-sample" target="_blank" rel="noopener noreferrer" className="gx-btn gx-btn-line">View the Public Sample on GitHub</a>
@@ -182,7 +153,7 @@ export default function HomePage() {
           <dl>
             <div><dt>Realistic business scenarios</dt><dd>Multi-file tasks built from ledgers, contracts and payment data, grounded in the standards a model has to apply, such as ASC 606.</dd></div>
             <div><dt>Deterministic answer keys</dt><dd>Step-by-step derivations and exact citations, with integer-cent verification code, so every attempt is graded against verified ground truth.</dd></div>
-            <div><dt>Graders for RL and evals</dt><dd>Binary or rubric scoring formatted for automated training and evaluation harnesses, or for expert human review.</dd></div>
+            <div><dt>Graders for RL and evals</dt><dd>Binary or rubric scoring formatted for automated training and evaluation harnesses, or for human review.</dd></div>
           </dl>
         </section>
 
@@ -198,28 +169,19 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="gx-contact" id="contact">
-          <div className="gx-wrap">
-            <div className="gx-contact-copy">
-              <h2>Let&rsquo;s catch the next one</h2>
-              <p>
-                Tell us a little about your business and we&rsquo;ll get back to you to find 15 minutes. We serve Louisville, Southern Indiana and Indianapolis, in person or remote.
-              </p>
-              <p>Prefer email? <EmailLink className="" /></p>
-            </div>
-            <div className="nx-contact-card">
-              <ContactForm
-                id="h" fields={FIELDS} source="AI systems inquiry (home page)" submit="Request a Call"
-                note={<>We&rsquo;ll use this to reply to your request by email or phone. See our <a href="privacy/" className="nx-text-link">Privacy Policy</a>.</>}
-                done={{ title: 'Request Received', text: (name, email) => <>Thanks, {name}. We&rsquo;ll email you at {email} to set up a time.</> }}
-                again="Send Another Request"
-              />
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <SiteFooter paused={paused} />
-    </div>
+        <ContactSection
+          title={<>Let&rsquo;s catch the next one</>}
+          form={(
+            <ContactForm
+              id="h" fields={FIELDS} source="AI systems inquiry (home page)" submit="Request a Call"
+              note={<>We&rsquo;ll use this to reply to your request by email or phone. See our <a href="privacy/" className="nx-text-link">Privacy Policy</a>.</>}
+              done={{ title: 'Request Received', text: (name, email) => <>Thanks, {name}. We&rsquo;ll email you at {email} to set up a time.</> }}
+              again="Send Another Request"
+            />
+          )}
+        >
+          <p>Tell us a little about your business and we&rsquo;ll get back to you to find 15 minutes. We serve Louisville, Southern Indiana and Indianapolis, in person or remote.</p>
+        </ContactSection>
+    </Shell>
   );
 }

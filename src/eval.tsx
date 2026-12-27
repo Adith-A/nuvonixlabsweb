@@ -1,4 +1,4 @@
 import { mount } from './mount';
-import App from './App';
+import EvalPage from './EvalPage';
 
-mount(<App />);
+mount(<EvalPage />);
