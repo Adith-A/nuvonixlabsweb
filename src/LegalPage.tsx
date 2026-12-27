@@ -1,5 +1,6 @@
 import React from 'react';
 import Logo from './Logo';
+import { EmailLink } from './lib/ContactForm';
 import { SITE_CSS } from './siteStyles';
 
 // Privacy Policy, Terms of Use and Accessibility Statement.
@@ -61,7 +62,7 @@ const PAGE_CSS = `
 }
 `;
 
-const Mail = () => <a href="mailto:contact@nuvonixlabs.com">contact@nuvonixlabs.com</a>;
+const Mail = () => <EmailLink className="" />;
 
 function Privacy() {
   return (
@@ -288,7 +289,7 @@ export default function LegalPage({ kind }: { kind: LegalKind }) {
           </div>
           <div className="nx-footer-bottom">
             <span>&copy; 2026 Nuvonix LLC. All rights reserved.</span>
-            <span>Direct Email: <a href="mailto:contact@nuvonixlabs.com" style={{ color: 'var(--nx-navy)', fontWeight: 600, textDecoration: 'underline' }}>contact@nuvonixlabs.com</a></span>
+            <span>Direct Email: <EmailLink className="nx-direct-link" /></span>
           </div>
         </div>
       </footer>

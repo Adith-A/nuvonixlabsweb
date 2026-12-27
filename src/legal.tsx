@@ -1,10 +1,5 @@
-import './boot';
-import { createRoot } from 'react-dom/client';
-import LegalPage, { type LegalKind } from './LegalPage.tsx';
-import './index.css';
+import { mount } from './mount';
+import LegalPage, { type LegalKind } from './LegalPage';
 
-const rootEl = document.getElementById('root');
-const kind = (rootEl?.dataset.page || 'privacy') as LegalKind;
-if (rootEl) {
-  createRoot(rootEl).render(<LegalPage kind={kind} />);
-}
+const kind = document.getElementById('root')?.dataset.page as LegalKind | undefined;
+mount(<LegalPage kind={kind ?? 'privacy'} />);

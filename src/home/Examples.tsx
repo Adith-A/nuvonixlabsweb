@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { onServer } from './useMotion';
 
 // Pick a business type and watch an example call. The scripts are written for
 // this page and labelled as examples.
@@ -73,7 +74,7 @@ export default function Examples({ paused }: { paused: boolean }) {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const t = TYPES[i];
   const total = t.call.length + 1;
-  const lines = paused ? total : n;
+  const lines = paused || onServer ? total : n;
 
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.3 });

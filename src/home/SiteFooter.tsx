@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import GrassField from './GrassField';
 import { FOOT_HILLS } from './grass';
 import { LogoMark } from '../Logo';
+import { EmailLink } from '../lib/ContactForm';
 
 // The page ends where it began: the same hills, with the name standing behind them.
 export default function SiteFooter({ paused }: { paused: boolean }) {
@@ -23,7 +24,7 @@ export default function SiteFooter({ paused }: { paused: boolean }) {
         </nav>
         <div className="gx-foot-end">
           <span>&copy; 2026 Nuvonix LLC. All rights reserved.</span>
-          <a href="mailto:contact@nuvonixlabs.com">contact@nuvonixlabs.com</a>
+          <EmailLink className="" />
         </div>
       </div>
     </footer>

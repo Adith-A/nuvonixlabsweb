@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { sendContactEmail, looksAutomated } from './lib/contact';
-import Honeypot from './lib/Honeypot';
+import { useEffect, useState } from 'react';
+import ContactForm, { EmailLink, type Field } from './lib/ContactForm';
 import Logo from './Logo';
 import { SITE_CSS } from './siteStyles';
 import Hero from './home/Hero';
@@ -16,7 +15,13 @@ import './home/home.css';
 // Links use relative paths so the page works on the custom domain and
 // under a GitHub Pages sub-path.
 
-const EMPTY_FORM = { name: '', email: '', business: '', phone: '', message: '' };
+const FIELDS: Field[] = [
+  { key: 'name', label: 'Your Name', placeholder: 'e.g. Jordan Miller' },
+  { key: 'email', label: 'Email', placeholder: 'name@yourbusiness.com' },
+  { key: 'organization', label: 'Business Name', placeholder: 'e.g. Miller Family Dental' },
+  { key: 'phone', label: 'Phone (Optional)', placeholder: '(502) 555-0123', optional: true },
+  { key: 'message', label: 'How Do You Handle New Inquiries Today?', placeholder: 'e.g. Calls go to voicemail after 5, and nobody follows up with people who ask about a consult but don\u2019t book.', rows: 4 },
+];
 
 const STEPS = [
   {
@@ -72,10 +77,6 @@ const FAQS = [
 ];
 
 export default function HomePage() {
-  const [form, setForm] = useState(EMPTY_FORM);
-  const [loading, setLoading] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [paused, setPaused] = useState(prefersReducedMotion);
   const [solid, setSolid] = useState(false);
 
@@ -87,40 +88,6 @@ export default function HomePage() {
     io.observe(hero);
     return () => io.disconnect();
   }, []);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (looksAutomated(e.currentTarget as HTMLFormElement)) {
-      setSent(true);
-      return;
-    }
-    const name = form.name.trim();
-    const email = form.email.trim();
-    const business = form.business.trim();
-    const message = form.message.trim();
-    if (!name || !email || !business || !message) {
-      setError('Please fill in your name, email, business name and a short note.');
-      return;
-    }
-    setError(null);
-    setLoading(true);
-    try {
-      await sendContactEmail({
-        name,
-        email,
-        organization: business,
-        phone: form.phone.trim(),
-        message,
-        source: 'AI systems inquiry (home page)',
-      });
-      setSent(true);
-    } catch (err) {
-      console.error('Home page inquiry error:', err);
-      setError('Unable to send right now. Please email us directly at contact@nuvonixlabs.com.');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <div className="nx-app gx">
@@ -143,7 +110,7 @@ export default function HomePage() {
       <main id="main">
         <Hero paused={paused} onTogglePause={() => setPaused((v) => !v)} />
         <UseCases paused={paused} />
-        <Night />
+        <Night paused={paused} />
         <Examples paused={paused} />
 
         <section className="gx-how" id="how">
@@ -238,69 +205,16 @@ export default function HomePage() {
               <p>
                 Tell us a little about your business and we&rsquo;ll get back to you to find 15 minutes. We serve Louisville, Southern Indiana and Indianapolis, in person or remote.
               </p>
-              <p>Prefer email? <a href="mailto:contact@nuvonixlabs.com">contact@nuvonixlabs.com</a></p>
+              <p>Prefer email? <EmailLink className="" /></p>
             </div>
-          <div className="nx-contact-card">
-            {sent ? (
-              <div className="nx-success-box">
-                <h3 className="nx-success-title">Request Received</h3>
-                <p className="nx-success-desc">
-                  Thanks, <strong>{form.name}</strong>. We&rsquo;ll email you at <strong>{form.email}</strong> to set up a time.
-                </p>
-                <button
-                  type="button"
-                  className="nx-btn-primary"
-                  onClick={() => {
-                    setSent(false);
-                    setForm(EMPTY_FORM);
-                  }}
-                >
-                  Send Another Request
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="nx-form">
-                <Honeypot />
-                <div className="nx-form-group">
-                  <label htmlFor="h-name" className="nx-label">Your Name</label>
-                  <input id="h-name" autoComplete="name" type="text" required className="nx-input" placeholder="e.g. Jordan Miller"
-                    value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-                </div>
-                <div className="nx-form-group">
-                  <label htmlFor="h-email" className="nx-label">Email</label>
-                  <input id="h-email" autoComplete="email" type="email" required className="nx-input" placeholder="name@yourbusiness.com"
-                    value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
-                </div>
-                <div className="nx-form-group">
-                  <label htmlFor="h-business" className="nx-label">Business Name</label>
-                  <input id="h-business" autoComplete="organization" type="text" required className="nx-input" placeholder="e.g. Miller Family Dental"
-                    value={form.business} onChange={(e) => setForm({ ...form, business: e.target.value })} />
-                </div>
-                <div className="nx-form-group">
-                  <label htmlFor="h-phone" className="nx-label">Phone (Optional)</label>
-                  <input id="h-phone" autoComplete="tel" type="tel" className="nx-input" placeholder="(502) 555-0123"
-                    value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
-                </div>
-                <div className="nx-form-group">
-                  <label htmlFor="h-msg" className="nx-label">How Do You Handle New Inquiries Today?</label>
-                  <textarea id="h-msg" required rows={4} className="nx-textarea" style={{ resize: 'vertical' }}
-                    placeholder="e.g. Calls go to voicemail after 5, and nobody follows up with people who ask about a consult but don&rsquo;t book."
-                    value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
-                </div>
-                {error && (
-                  <div role="alert" style={{ padding: '10px 14px', borderRadius: '6px', backgroundColor: '#FEF2F2', border: '1px solid #FCA5A5', color: '#991B1B', fontSize: '0.85rem' }}>
-                    {error}
-                  </div>
-                )}
-                <p className="nx-fine-print" style={{ margin: 0 }}>
-                  We&rsquo;ll use this to reply to your request by email or phone. See our <a href="privacy/" style={{ color: 'var(--nx-blue)', textDecoration: 'underline' }}>Privacy Policy</a>.
-                </p>
-                <button type="submit" className="nx-btn-primary" style={{ width: '100%', padding: '12px', fontSize: '0.95rem' }} disabled={loading}>
-                  {loading ? 'Sending...' : 'Request a Call'}
-                </button>
-              </form>
-            )}
-          </div>
+            <div className="nx-contact-card">
+              <ContactForm
+                id="h" fields={FIELDS} source="AI systems inquiry (home page)" submit="Request a Call"
+                note={<>We&rsquo;ll use this to reply to your request by email or phone. See our <a href="privacy/" className="nx-text-link">Privacy Policy</a>.</>}
+                done={{ title: 'Request Received', text: (name, email) => <>Thanks, {name}. We&rsquo;ll email you at {email} to set up a time.</> }}
+                again="Send Another Request"
+              />
+            </div>
           </div>
         </section>
       </main>

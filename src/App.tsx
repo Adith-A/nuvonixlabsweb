@@ -1,83 +1,24 @@
-import React, { useState, useEffect } from 'react';
-import { sendContactEmail, looksAutomated } from './lib/contact';
-import Honeypot from './lib/Honeypot';
-// Imported (not served from /public) so the built file name changes whenever
-// the logo changes, and browsers can never show a stale cached copy.
+import { useRef, type ReactNode } from 'react';
+import ContactForm, { EmailLink, type Field } from './lib/ContactForm';
 import Logo from './Logo';
 import { SITE_CSS } from './siteStyles';
 
+const FIELDS: Field[] = [
+  { key: 'name', label: 'Your Name', placeholder: 'e.g. Alex Morgan' },
+  { key: 'email', label: 'Work Email', placeholder: 'name@company.com' },
+  { key: 'organization', label: 'Organization / AI Lab (Optional)', placeholder: 'e.g. Enterprise AI Team', optional: true },
+  { key: 'message', label: 'Message / Project Details', placeholder: 'Tell us what finance or accounting evaluation scope you\u2019re looking for...', rows: 4 },
+];
+const NOTE = <>We&rsquo;ll use this to reply to your message. See our <a href="../privacy/" className="nx-text-link">Privacy Policy</a>.</>;
+const DONE = {
+  title: 'Message Received',
+  text: (name: ReactNode, email: ReactNode) => <>Thank you, {name}. Your message has been sent to the Nuvonix Labs team. We will reply to {email} shortly.</>,
+};
+
 export default function App() {
   // Contact Modal State
-  const [contactModalOpen, setContactModalOpen] = useState(false);
-
-  // Contact Form State
-  const [contactForm, setContactForm] = useState({
-    name: '',
-    email: '',
-    organization: '',
-    message: '',
-  });
-  const [contactLoading, setContactLoading] = useState(false);
-  const [contactSuccess, setContactSuccess] = useState(false);
-  const [contactError, setContactError] = useState<string | null>(null);
-
-  // Keyboard accessibility: ESC key closes open modals
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setContactModalOpen(false);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
-
-  // Handle Contact Form Submission (emails the message via FormSubmit, see lib/contact.ts)
-  const handleContactSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (looksAutomated(e.currentTarget as HTMLFormElement)) {
-      setContactSuccess(true);
-      return;
-    }
-    const trimmedName = contactForm.name.trim();
-    const trimmedEmail = contactForm.email.trim();
-    const trimmedMsg = contactForm.message.trim();
-
-    if (!trimmedName || !trimmedEmail || !trimmedMsg) {
-      setContactError('Please complete name, email, and message fields.');
-      return;
-    }
-
-    setContactError(null);
-    setContactLoading(true);
-
-    try {
-      await sendContactEmail({
-        name: trimmedName,
-        email: trimmedEmail,
-        organization: contactForm.organization.trim(),
-        message: trimmedMsg,
-      });
-      setContactSuccess(true);
-    } catch (err: any) {
-      console.error('Contact submission error:', err);
-      setContactError('Unable to send message right now. Please email us directly at contact@nuvonixlabs.com.');
-    } finally {
-      setContactLoading(false);
-    }
-  };
-
-  const openContact = (e?: React.MouseEvent) => {
-    if (e) e.preventDefault();
-    // After a sent message, start the next one from a blank form
-    // (the "Done" button already does this; closing via ×, Escape or backdrop didn't).
-    if (contactSuccess) {
-      setContactForm({ name: '', email: '', organization: '', message: '' });
-    }
-    setContactSuccess(false);
-    setContactError(null);
-    setContactModalOpen(true);
-  };
+  const modal = useRef<HTMLDialogElement>(null);
+  const openContact = () => modal.current?.showModal();
 
   return (
     <div className="nx-app">
@@ -297,99 +238,12 @@ export default function App() {
             <span className="nx-section-kicker">Get in Touch</span>
             <h2 className="nx-section-title">Contact Us</h2>
             <p className="nx-section-sub">
-              Have an evaluation benchmark need or want to discuss an early project? Send us a note below or reach us directly at <a href="mailto:contact@nuvonixlabs.com" style={{ color: 'var(--nx-blue)', textDecoration: 'underline', fontWeight: 600 }}>contact@nuvonixlabs.com</a>.
+              Have an evaluation benchmark need or want to discuss an early project? Send us a note below or reach us directly at <EmailLink />.
             </p>
           </div>
 
           <div className="nx-contact-card">
-            {contactSuccess ? (
-              <div className="nx-success-box">
-                <h3 className="nx-success-title">Message Received</h3>
-                <p className="nx-success-desc">
-                  Thank you, <strong>{contactForm.name}</strong>. Your message has been sent to the Nuvonix Labs team. We will reply to <strong>{contactForm.email}</strong> shortly.
-                </p>
-                <button
-                  type="button"
-                  className="nx-btn-primary"
-                  onClick={() => {
-                    setContactSuccess(false);
-                    setContactForm({ name: '', email: '', organization: '', message: '' });
-                  }}
-                >
-                  Send Another Message
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleContactSubmit} className="nx-form">
-                <Honeypot />
-                <div className="nx-form-group">
-                  <label htmlFor="contact-name" className="nx-label">Your Name</label>
-                  <input
-                    type="text"
-                    id="contact-name" autoComplete="name"
-                    required
-                    value={contactForm.name}
-                    onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
-                    placeholder="e.g. Alex Morgan"
-                    className="nx-input"
-                  />
-                </div>
-
-                <div className="nx-form-group">
-                  <label htmlFor="contact-email" className="nx-label">Work Email</label>
-                  <input
-                    type="email"
-                    id="contact-email" autoComplete="email"
-                    required
-                    value={contactForm.email}
-                    onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
-                    placeholder="name@company.com"
-                    className="nx-input"
-                  />
-                </div>
-
-                <div className="nx-form-group">
-                  <label htmlFor="contact-org" className="nx-label">Organization / AI Lab (Optional)</label>
-                  <input
-                    type="text"
-                    id="contact-org" autoComplete="organization"
-                    value={contactForm.organization}
-                    onChange={(e) => setContactForm({ ...contactForm, organization: e.target.value })}
-                    placeholder="e.g. Enterprise AI Team"
-                    className="nx-input"
-                  />
-                </div>
-
-                <div className="nx-form-group">
-                  <label htmlFor="contact-message" className="nx-label">Message / Project Details</label>
-                  <textarea
-                    id="contact-message"
-                    required
-                    rows={4}
-                    value={contactForm.message}
-                    onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-                    placeholder="Tell us what finance or accounting evaluation scope you're looking for..."
-                    className="nx-textarea"
-                    style={{ resize: 'vertical' }}
-                  />
-                </div>
-
-                {contactError && (
-                  <div style={{ padding: '10px 14px', borderRadius: '6px', backgroundColor: '#FEF2F2', border: '1px solid #FCA5A5', color: '#991B1B', fontSize: '0.85rem' }}>
-                    {contactError}
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  className="nx-btn-primary"
-                  style={{ width: '100%', padding: '12px', fontSize: '0.95rem' }}
-                  disabled={contactLoading}
-                >
-                  {contactLoading ? 'Sending...' : 'Send Message'}
-                </button>
-              </form>
-            )}
+            <ContactForm id="contact" fields={FIELDS} source="AI lab inquiry" submit="Send Message" note={NOTE} done={DONE} again="Send Another Message" />
           </div>
         </div>
       </section>
@@ -433,134 +287,25 @@ export default function App() {
 
           <div className="nx-footer-bottom">
             <span>&copy; 2026 Nuvonix LLC. All rights reserved.</span>
-            <span>Direct Email: <a href="mailto:contact@nuvonixlabs.com" style={{ color: 'var(--nx-navy)', fontWeight: 600, textDecoration: 'underline' }}>contact@nuvonixlabs.com</a></span>
+            <span>Direct Email: <EmailLink className="nx-direct-link" /></span>
           </div>
         </div>
       </footer>
 
       {/* =========================================================================
           MODAL: CONTACT US DIALOG
+          A native dialog: the browser keeps focus inside, closes it on Escape
+          and returns focus to the button that opened it.
          ========================================================================= */}
-      {contactModalOpen && (
-        <div
-          className="nx-modal-overlay"
-          onClick={() => setContactModalOpen(false)}
-          role="presentation"
-        >
-          <div
-            className="nx-modal-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="contact-modal-title"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="nx-modal-header">
-              <h3 id="contact-modal-title" className="nx-modal-title">Contact Nuvonix Labs</h3>
-              <button
-                type="button"
-                className="nx-modal-close"
-                onClick={() => setContactModalOpen(false)}
-                aria-label="Close contact modal"
-              >
-                &times;
-              </button>
-            </div>
-            <div className="nx-modal-body">
-              {contactSuccess ? (
-                <div className="nx-success-box">
-                  <h4 className="nx-success-title">Message Received</h4>
-                  <p className="nx-success-desc">
-                    Thank you, <strong>{contactForm.name}</strong>. Your inquiry has been sent to our team. We will get back to you at <strong>{contactForm.email}</strong> shortly.
-                  </p>
-                  <button
-                    type="button"
-                    className="nx-btn-primary"
-                    style={{ width: '100%' }}
-                    onClick={() => {
-                      setContactModalOpen(false);
-                      setContactSuccess(false);
-                      setContactForm({ name: '', email: '', organization: '', message: '' });
-                    }}
-                  >
-                    Done
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleContactSubmit} className="nx-form">
-                <Honeypot />
-                  <div className="nx-form-group">
-                    <label htmlFor="m-name" className="nx-label">Your Name</label>
-                    <input
-                      type="text"
-                      id="m-name" autoComplete="name"
-                      required
-                      value={contactForm.name}
-                      onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
-                      placeholder="e.g. Rachel Sterling"
-                      className="nx-input"
-                    />
-                  </div>
-
-                  <div className="nx-form-group">
-                    <label htmlFor="m-email" className="nx-label">Work Email</label>
-                    <input
-                      type="email"
-                      id="m-email" autoComplete="email"
-                      required
-                      value={contactForm.email}
-                      onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
-                      placeholder="name@company.com"
-                      className="nx-input"
-                    />
-                  </div>
-
-                  <div className="nx-form-group">
-                    <label htmlFor="m-org" className="nx-label">Organization / Lab (Optional)</label>
-                    <input
-                      type="text"
-                      id="m-org" autoComplete="organization"
-                      value={contactForm.organization}
-                      onChange={(e) => setContactForm({ ...contactForm, organization: e.target.value })}
-                      placeholder="e.g. AI Evaluation Team"
-                      className="nx-input"
-                    />
-                  </div>
-
-                  <div className="nx-form-group">
-                    <label htmlFor="m-msg" className="nx-label">Message</label>
-                    <textarea
-                      id="m-msg"
-                      required
-                      rows={3}
-                      value={contactForm.message}
-                      onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-                      placeholder="How can we help with your finance & accounting evaluation requirements?"
-                      className="nx-textarea"
-                      style={{ resize: 'vertical' }}
-                    />
-                  </div>
-
-                  {contactError && (
-                    <div style={{ padding: '8px 12px', borderRadius: '6px', backgroundColor: '#FEF2F2', border: '1px solid #FCA5A5', color: '#991B1B', fontSize: '0.825rem' }}>
-                      {contactError}
-                    </div>
-                  )}
-
-                  <button
-                    type="submit"
-                    className="nx-btn-primary"
-                    style={{ width: '100%' }}
-                    disabled={contactLoading}
-                  >
-                    {contactLoading ? 'Sending...' : 'Send Message'}
-                  </button>
-                </form>
-              )}
-            </div>
-          </div>
+      <dialog ref={modal} className="nx-modal-dialog" aria-labelledby="contact-modal-title" onClick={(e) => { if (e.target === modal.current) modal.current.close(); }}>
+        <div className="nx-modal-header">
+          <h2 id="contact-modal-title" className="nx-modal-title">Contact Nuvonix Labs</h2>
+          <button type="button" className="nx-modal-close" onClick={() => modal.current?.close()} aria-label="Close contact form">&times;</button>
         </div>
-      )}
-
+        <div className="nx-modal-body">
+          <ContactForm id="m" fields={FIELDS} source="AI lab inquiry" submit="Send Message" note={NOTE} done={DONE} again="Done" onAgain={() => modal.current?.close()} />
+        </div>
+      </dialog>
     </div>
   );
 }

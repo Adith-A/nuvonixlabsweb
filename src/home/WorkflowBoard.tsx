@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { onServer } from './useMotion';
 import Logo from '../Logo';
 
 // An example of how one inquiry moves through the system. It is an
@@ -76,7 +77,7 @@ function link(a: Pos, b: Pos, bi: number) {
   return `M${dx} ${top} C${dx} ${ty} ${dx} ${ty} ${b.x} ${ty}`;
 }
 
-const layout = () => (window.matchMedia('(max-width: 640px)').matches ? NARROW : window.matchMedia('(max-width: 1100px)').matches ? MID : WIDE);
+const layout = () => (onServer ? WIDE : window.matchMedia('(max-width: 640px)').matches ? NARROW : window.matchMedia('(max-width: 1100px)').matches ? MID : WIDE);
 
 export default function WorkflowBoard({ paused }: { paused: boolean }) {
   const [job, setJob] = useState(0);
@@ -120,7 +121,7 @@ export default function WorkflowBoard({ paused }: { paused: boolean }) {
   const detail = current.steps[sel];
 
   return (
-    <div className="gx-board" role="group" aria-label="Interactive example of how the system handles an inquiry">
+    <div className={`gx-board${onServer ? ' is-built' : ''}`} role="group" aria-label="Interactive example of how the system handles an inquiry">
       <div className="gx-side">
         <div className="gx-side-brand">
           <Logo />

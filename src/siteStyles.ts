@@ -548,7 +548,16 @@ main:focus {
   box-shadow: 0 0 0 3px rgba(0, 31, 63, 0.08);
 }
 
+.nx-textarea { resize: vertical; }
+.nx-form-submit { width: 100%; padding: 12px; font-size: 0.95rem; }
+.nx-form .nx-fine-print { margin: 0; font-size: 0.85rem; line-height: 1.5; color: var(--nx-slate); }
+.nx-form-error { padding: 10px 14px; border-radius: 6px; background-color: #FEF2F2; border: 1px solid #FCA5A5; color: #991B1B; font-size: 0.9rem; line-height: 1.5; }
+.nx-form-error a { color: inherit; font-weight: 700; text-decoration: underline; }
+.nx-text-link { color: var(--nx-blue); font-weight: 600; text-decoration: underline; }
+.nx-direct-link { color: var(--nx-navy); font-weight: 600; text-decoration: underline; }
+
 .nx-success-box {
+  overflow-wrap: anywhere;
   text-align: center;
   padding: 28px 24px;
   background-color: #ECFDF5;
@@ -572,37 +581,23 @@ main:focus {
 /* -------------------------------------------------------------------------
    6. MODAL DIALOGS (CONTACT & LEGAL)
    ------------------------------------------------------------------------- */
-.nx-modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 9999;
-  background-color: rgba(0, 31, 63, 0.65);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  animation: nxFadeIn 0.2s var(--nx-ease);
-}
-
-@keyframes nxFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
 .nx-modal-dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
   background-color: #ffffff;
   border-radius: 12px;
-  width: 100%;
+  width: calc(100% - 32px);
   max-width: 480px;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   box-shadow: var(--nx-shadow-lg);
-  overflow: hidden;
-  animation: nxSlideUp 0.25s var(--nx-ease);
 }
+.nx-modal-dialog[open] { animation: nxSlideUp 0.25s var(--nx-ease); }
+.nx-modal-dialog::backdrop { background-color: rgba(0, 31, 63, 0.65); }
+html:has(.nx-modal-dialog[open]) { overflow: hidden; }
 
 @keyframes nxSlideUp {
   from { transform: translateY(14px) scale(0.98); opacity: 0; }
@@ -625,6 +620,9 @@ main:focus {
 }
 
 .nx-modal-close {
+  min-width: 44px;
+  min-height: 44px;
+  margin: -10px -14px -10px 0;
   background: none;
   border: none;
   font-size: 1.5rem;

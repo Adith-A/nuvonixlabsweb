@@ -1,5 +1,8 @@
 import { useEffect, useRef } from 'react';
 
+/** True while the built HTML is being made; content that waits for a scroll shows in full there. */
+export const onServer = typeof window === 'undefined';
+
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

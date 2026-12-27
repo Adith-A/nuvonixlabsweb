@@ -16,6 +16,7 @@ export default function GrassField({ host, paused, hills = HERO_HILLS, className
   const canvas = useRef<HTMLCanvasElement>(null);
   const grass = useRef<ReturnType<typeof createGrass>>(null);
   const [plain, setPlain] = useState(false);
+  const [restored, setRestored] = useState(0);
   const speed = useRef({ slow: 0, level: 0, n: 0 });
   const fitRef = useRef(() => {});
   // Pointer target and smoothed values, all 0 to 1 across the host.
@@ -47,7 +48,13 @@ export default function GrassField({ host, paused, hills = HERO_HILLS, className
       e.preventDefault();
       setPlain(true);
     };
+    // Phones drop the graphics of background tabs, then hand them back.
+    const back = () => {
+      setPlain(false);
+      setRestored((n) => n + 1);
+    };
     c.addEventListener('webglcontextlost', lost);
+    c.addEventListener('webglcontextrestored', back);
     const move = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return;
       const r = el.getBoundingClientRect();
@@ -68,12 +75,13 @@ export default function GrassField({ host, paused, hills = HERO_HILLS, className
     return () => {
       ro.disconnect();
       c.removeEventListener('webglcontextlost', lost);
+      c.removeEventListener('webglcontextrestored', back);
       el.removeEventListener('pointermove', move);
       el.removeEventListener('pointerleave', leave);
       grass.current?.destroy();
       grass.current = null;
     };
-  }, [host, hills]);
+  }, [host, hills, restored]);
 
   useFrame(canvas, paused, (t, dt) => {
     const s = p.current;

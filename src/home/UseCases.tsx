@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useFrame } from './useMotion';
+import { onServer, useFrame } from './useMotion';
 import hillImg from '../assets/grass-hill.webp';
 import closeImg from '../assets/grass-close.webp';
 
@@ -8,7 +8,7 @@ const CAL = 'M3 6h18v15H3zM3 10h18M8 3v5M16 3v5M9 15l2 2 4-4';
 
 function Card({ className, img, children }: { className: string; img: string; children: React.ReactNode }) {
   const ref = useRef<HTMLElement>(null);
-  const [seen, setSeen] = useState(false);
+  const [seen, setSeen] = useState(onServer);
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { rootMargin: '0px 0px -8% 0px' });
     io.observe(ref.current!);
