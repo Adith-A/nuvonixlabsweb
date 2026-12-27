@@ -3,6 +3,9 @@ import { sendContactEmail, looksAutomated } from './lib/contact';
 import Honeypot from './lib/Honeypot';
 import logoMark from './assets/logo-mark.png';
 import { SITE_CSS } from './siteStyles';
+import Hero, { prefersReducedMotion } from './home/Hero';
+import UseCases from './home/UseCases';
+import './home/home.css';
 
 // Home page (nuvonixlabs.com): done-for-you AI systems for
 // high-value local businesses, sold as a setup fee plus a monthly plan.
@@ -285,52 +288,6 @@ const LEAKS = [
   },
 ];
 
-const FEATURES = [
-  {
-    title: 'Answer',
-    desc: 'Picks up calls day or night in your business’s name and tells callers it’s an AI assistant. Missed calls and web inquiries get a quick text back. Callers can ask for a person.',
-    icon: (
-      <Svg>
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-      </Svg>
-    ),
-  },
-  {
-    title: 'Book',
-    desc: 'Offers open times and books consults, estimates and appointments into your calendar, then sends confirmations and reminders.',
-    icon: (
-      <Svg>
-        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-        <line x1="16" y1="2" x2="16" y2="6" />
-        <line x1="8" y1="2" x2="8" y2="6" />
-        <line x1="3" y1="10" x2="21" y2="10" />
-      </Svg>
-    ),
-  },
-  {
-    title: 'Follow up',
-    desc: 'People who ask but don’t book get a planned series of texts and emails in your voice. It stops when they book, reply or opt out. No-shows get a message to rebook.',
-    icon: (
-      <Svg>
-        <polyline points="23 4 23 10 17 10" />
-        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
-      </Svg>
-    ),
-  },
-  {
-    title: 'Bring back',
-    desc: 'Invites past patients, clients or customers back for their next visit or service. Sent only to people who’ve agreed to get messages, with an easy opt-out.',
-    icon: (
-      <Svg>
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-      </Svg>
-    ),
-  },
-];
-
 const INDUSTRIES = [
   {
     title: 'Dental & implant practices',
@@ -386,6 +343,7 @@ export default function HomePage() {
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [paused, setPaused] = useState(prefersReducedMotion);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -422,57 +380,31 @@ export default function HomePage() {
   };
 
   return (
-    <div className="nx-app">
+    <div className="nx-app gx">
       <style>{SITE_CSS + PAGE_CSS}</style>
       <a href="#main" className="nx-skip-link">Skip to main content</a>
 
-      {/* Header */}
-      <header className="nx-header">
-        <div className="nx-container">
-          <div className="nx-header-inner">
-            <a href="./" className="nx-brand" aria-label="Nuvonix Labs home">
-              <img src={logoMark} alt="" className="nx-logo-img" />
-              <span>Nuvonix Labs</span>
-            </a>
-            <div className="nx-nav-group">
-              <nav className="nx-nav-links" aria-label="Primary navigation">
-                <a href="#system" className="nx-nav-link">What It Does</a>
-                <a href="#industries" className="nx-nav-link">Who It&rsquo;s For</a>
-                <a href="#plans" className="nx-nav-link">Plans</a>
-                <a href="#ai-labs" className="nx-nav-link">For AI Labs</a>
-              </nav>
-              <a href="#contact" className="nx-btn-primary">Book a Call</a>
-            </div>
-          </div>
+      {/* Header, laid over the hero */}
+      <header className="gx-nav">
+        <div className="gx-nav-in">
+          <a href="./" className="gx-logo" aria-label="Nuvonix Labs home">
+            <span className="gx-logo-disc"><img src={logoMark} alt="" /></span>
+            <span>Nuvonix Labs</span>
+          </a>
+          <nav className="gx-links-nav" aria-label="Primary navigation">
+            <a href="#system">What It Does</a>
+            <a href="#industries">Who It&rsquo;s For</a>
+            <a href="#plans">Plans</a>
+            <a href="#ai-labs">For AI Labs</a>
+          </nav>
+          <a href="#contact" className="gx-btn gx-btn-light">Book a Call</a>
         </div>
       </header>
 
       <main id="main">
 
-      {/* Hero */}
-      <section className="nx-hero" id="hero">
-        <div className="nx-container">
-          <div className="nx-hero-content">
-            <span className="nx-section-kicker">Done-for-you AI systems &middot; Louisville, Southern Indiana &amp; Indianapolis</span>
-            <h1 className="nx-hero-title">AI Systems Built to Turn Inquiries Into Booked Appointments</h1>
-            <p className="nx-hero-sub">
-              We build and run the system that answers, books, follows up and brings people back, for practices, law firms and home-service companies. One setup fee, then a monthly plan, and we run it for you.
-            </p>
-            <div className="nx-hero-actions">
-              <a href="#contact" className="nx-btn-primary" style={{ padding: '13px 28px', fontSize: '0.96rem' }}>
-                <span>Book a 15-Minute Call</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </a>
-              <a href="#system" className="nx-btn-secondary" style={{ padding: '12px 26px', fontSize: '0.96rem' }}>
-                See What It Does
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Hero paused={paused} onTogglePause={() => setPaused((v) => !v)} />
+      <UseCases paused={paused} />
 
       {/* Where leads slip away */}
       <section className="nx-section nx-section-surface" id="problem">
@@ -495,30 +427,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* What the system does */}
-      <section className="nx-section" id="system">
-        <div className="nx-container">
-          <div className="nx-section-header">
-            <span className="nx-section-kicker">What it does</span>
-            <h2 className="nx-section-title">One System, Four Jobs</h2>
-            <p className="nx-section-sub">
-              Not a chat box bolted onto your website. A connected system built around how your business gets new customers, and run by us every month. We start with answering and booking, then add follow-up and reactivation.
-            </p>
-          </div>
-          <div className="nx-grid-4">
-            {FEATURES.map((item) => (
-              <div className="nx-card" key={item.title}>
-                <div className="nx-card-icon">{item.icon}</div>
-                <h3 className="nx-card-title">{item.title}</h3>
-                <p className="nx-card-desc">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Industries */}
-      <section className="nx-section nx-section-surface" id="industries">
+      <section className="nx-section" id="industries">
         <div className="nx-container">
           <div className="nx-section-header">
             <span className="nx-section-kicker">Who it&rsquo;s for</span>
@@ -540,7 +450,7 @@ export default function HomePage() {
       </section>
 
       {/* How it works */}
-      <section className="nx-section" id="how">
+      <section className="nx-section nx-section-surface" id="how">
         <div className="nx-container">
           <div className="nx-section-header">
             <span className="nx-section-kicker">How it works</span>
@@ -570,7 +480,7 @@ export default function HomePage() {
       </section>
 
       {/* Plans */}
-      <section className="nx-section nx-section-surface" id="plans">
+      <section className="nx-section" id="plans">
         <div className="nx-container">
           <div className="nx-section-header">
             <span className="nx-section-kicker">Plans</span>
@@ -618,7 +528,7 @@ export default function HomePage() {
       </section>
 
       {/* Privacy notes */}
-      <section className="nx-section" id="privacy">
+      <section className="nx-section nx-section-surface" id="privacy">
         <div className="nx-container">
           <div className="nx-section-header">
             <span className="nx-section-kicker">Privacy</span>
@@ -642,7 +552,7 @@ export default function HomePage() {
       </section>
 
       {/* For AI labs: RL environments and evaluations */}
-      <section className="nx-section nx-section-surface" id="ai-labs">
+      <section className="nx-section" id="ai-labs">
         <div className="nx-container">
           <div className="nx-section-header">
             <span className="nx-section-kicker">For AI labs</span>
@@ -696,7 +606,7 @@ export default function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section className="nx-section" id="faq">
+      <section className="nx-section nx-section-surface" id="faq">
         <div className="nx-container">
           <div className="nx-section-header">
             <span className="nx-section-kicker">Questions</span>
@@ -714,7 +624,7 @@ export default function HomePage() {
       </section>
 
       {/* Contact */}
-      <section className="nx-section nx-section-surface" id="contact">
+      <section className="nx-section" id="contact">
         <div className="nx-container">
           <div className="nx-section-header">
             <span className="nx-section-kicker">Get started</span>
