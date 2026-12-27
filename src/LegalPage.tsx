@@ -1,5 +1,5 @@
 import React from 'react';
-import logoMark from './assets/logo-mark.png';
+import Logo from './Logo';
 import { SITE_CSS } from './siteStyles';
 
 // Privacy Policy, Terms of Use and Accessibility Statement.
@@ -256,8 +256,7 @@ export default function LegalPage({ kind }: { kind: LegalKind }) {
         <div className="nx-container">
           <div className="nx-header-inner">
             <a href="../" className="nx-brand" aria-label="Nuvonix Labs home">
-              <img src={logoMark} alt="" className="nx-logo-img" />
-              <span>Nuvonix Labs</span>
+              <Logo />
             </a>
             <div className="nx-nav-group">
               <a href="../#contact" className="nx-btn-primary">Book a Call</a>
@@ -278,8 +277,7 @@ export default function LegalPage({ kind }: { kind: LegalKind }) {
         <div className="nx-container">
           <div className="nx-footer-inner">
             <a href="../" style={{ display: 'flex', alignItems: 'center', gap: '10px' }} aria-label="Nuvonix Labs home">
-              <img src={logoMark} alt="" className="nx-footer-logo-img" />
-              <strong style={{ color: 'var(--nx-navy)', fontSize: '1.05rem', letterSpacing: '-0.02em' }}>Nuvonix Labs</strong>
+              <Logo />
             </a>
             <nav className="nx-footer-links" aria-label="Footer navigation">
               <a href="../" className="nx-footer-link">Home</a>

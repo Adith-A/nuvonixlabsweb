@@ -3,7 +3,7 @@ import { sendContactEmail, looksAutomated } from './lib/contact';
 import Honeypot from './lib/Honeypot';
 // Imported (not served from /public) so the built file name changes whenever
 // the logo changes, and browsers can never show a stale cached copy.
-import logoMark from './assets/logo-mark.png';
+import Logo from './Logo';
 import { SITE_CSS } from './siteStyles';
 
 export default function App() {
@@ -95,8 +95,7 @@ export default function App() {
           <div className="nx-header-inner">
             {/* Logo */}
             <a href="../" className="nx-brand" aria-label="Nuvonix Labs Home">
-              <img src={logoMark} alt="" className="nx-logo-img" />
-              <span>Nuvonix Labs</span>
+              <Logo />
             </a>
 
             {/* Navigation links & Functional Contact Us Button */}
@@ -404,8 +403,7 @@ export default function App() {
         <div className="nx-container">
           <div className="nx-footer-inner">
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <img src={logoMark} alt="" className="nx-footer-logo-img" />
-              <strong style={{ color: 'var(--nx-navy)', fontSize: '1.05rem', letterSpacing: '-0.02em' }}>Nuvonix Labs</strong>
+              <Logo />
             </div>
 
             <nav className="nx-footer-links" aria-label="Footer Navigation">

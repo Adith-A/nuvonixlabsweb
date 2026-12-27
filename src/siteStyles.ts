@@ -136,22 +136,28 @@ main:focus {
   opacity: 0.9;
 }
 
-.nx-logo-img {
-  width: auto;
-  height: 34px;
-  object-fit: contain;
-  flex-shrink: 0;
-  display: block;
-  image-rendering: -webkit-optimize-contrast;
+/* One-colour logo lockup, sized by its font-size */
+.nx-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  font-size: 1.32rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0;
+  color: inherit;
 }
 
-.nx-footer-logo-img {
-  width: auto;
-  height: 26px;
-  object-fit: contain;
-  flex-shrink: 0;
+.nx-mark {
   display: block;
-  image-rendering: -webkit-optimize-contrast;
+  height: 1.24em;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.nx-footer .nx-lockup {
+  font-size: 1.12rem;
+  color: var(--nx-navy);
 }
 
 .nx-nav-group {

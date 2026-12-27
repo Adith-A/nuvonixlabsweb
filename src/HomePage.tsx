@@ -1,10 +1,14 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { sendContactEmail, looksAutomated } from './lib/contact';
 import Honeypot from './lib/Honeypot';
-import logoMark from './assets/logo-mark.png';
+import Logo from './Logo';
 import { SITE_CSS } from './siteStyles';
-import Hero, { prefersReducedMotion } from './home/Hero';
+import Hero from './home/Hero';
 import UseCases from './home/UseCases';
+import Night from './home/Night';
+import Examples from './home/Examples';
+import SiteFooter from './home/SiteFooter';
+import { prefersReducedMotion } from './home/useMotion';
 import './home/home.css';
 
 // Home page (nuvonixlabs.com): done-for-you AI systems for
@@ -14,298 +18,27 @@ import './home/home.css';
 
 const EMPTY_FORM = { name: '', email: '', business: '', phone: '', message: '' };
 
-const PAGE_CSS = `
-.nx-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-}
-.nx-grid-4 {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-.nx-leak-card {
-  background-color: var(--nx-white);
-  border: 1px solid var(--nx-border);
-  border-left: 4px solid var(--nx-blue);
-  border-radius: 10px;
-  padding: 22px 22px 20px;
-}
-.nx-leak-title {
-  font-size: 1.02rem;
-  font-weight: 800;
-  color: var(--nx-navy);
-  letter-spacing: -0.01em;
-  margin-bottom: 6px;
-}
-.nx-leak-desc {
-  font-size: 0.93rem;
-  color: var(--nx-slate);
-  line-height: 1.6;
-}
-.nx-industry-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 12px;
-}
-.nx-industry-list li {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-  font-size: 0.92rem;
-  color: var(--nx-slate);
-  line-height: 1.5;
-}
-.nx-industry-list svg {
-  flex-shrink: 0;
-  margin-top: 3px;
-  color: var(--nx-green);
-}
-.nx-steps {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-  counter-reset: nxstep;
-}
-.nx-step {
-  counter-increment: nxstep;
-  background-color: var(--nx-white);
-  border: 1px solid var(--nx-border);
-  border-radius: 12px;
-  padding: 28px 26px;
-}
-.nx-step::before {
-  content: counter(nxstep);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background-color: var(--nx-navy);
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 0.95rem;
-  margin-bottom: 14px;
-}
-.nx-plans {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
-  max-width: 980px;
-  margin: 0 auto;
-}
-.nx-price-card {
-  background-color: #ffffff;
-  border: 1px solid var(--nx-border);
-  border-radius: 14px;
-  padding: 36px;
-  box-shadow: var(--nx-shadow-md);
-  display: flex;
-  flex-direction: column;
-}
-.nx-price-card-featured {
-  border: 2px solid var(--nx-navy);
-}
-.nx-price-tag {
-  align-self: flex-start;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #ffffff;
-  background-color: var(--nx-navy);
-  border-radius: 999px;
-  padding: 4px 10px;
-  margin-bottom: 12px;
-}
-.nx-price-name {
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: var(--nx-navy);
-  letter-spacing: -0.02em;
-}
-.nx-price-for {
-  margin-bottom: 22px;
-  font-size: 0.93rem;
-  color: var(--nx-slate);
-  line-height: 1.55;
-  margin-top: 6px;
-}
-.nx-check-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 26px;
-  flex-grow: 1;
-}
-.nx-check-list li {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  font-size: 0.95rem;
-  color: var(--nx-slate);
-  line-height: 1.55;
-}
-.nx-check-list svg {
-  flex-shrink: 0;
-  margin-top: 3px;
-  color: var(--nx-green);
-}
-.nx-offer {
-  max-width: 980px;
-  margin: 28px auto 0;
-  padding: 14px 18px;
-  border-radius: 8px;
-  background-color: #ECFDF5;
-  border: 1px solid #A7F3D0;
-  color: #065F46;
-  font-size: 0.93rem;
-  line-height: 1.55;
-  text-align: center;
-}
-.nx-fine-print {
-  max-width: 980px;
-  margin: 16px auto 0;
-  font-size: 0.85rem;
-  color: var(--nx-slate-light);
-  line-height: 1.55;
-  text-align: center;
-}
-.nx-note {
-  padding: 24px 28px;
-  border-radius: 10px;
-  background-color: var(--nx-white);
-  border: 1px solid var(--nx-border);
-  border-left: 4px solid var(--nx-blue);
-}
-.nx-note-title {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--nx-navy);
-  margin-bottom: 6px;
-}
-.nx-note p {
-  font-size: 0.95rem;
-  color: var(--nx-slate);
-  line-height: 1.65;
-}
-.nx-faq {
-  max-width: 820px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.nx-faq details {
-  background-color: var(--nx-white);
-  border: 1px solid var(--nx-border);
-  border-radius: 10px;
-  padding: 18px 22px;
-}
-.nx-faq summary {
-  cursor: pointer;
-  font-weight: 700;
-  color: var(--nx-navy);
-  font-size: 1rem;
-  list-style: none;
-}
-.nx-faq summary::-webkit-details-marker {
-  display: none;
-}
-.nx-faq summary::after {
-  content: '+';
-  float: right;
-  font-weight: 800;
-  color: var(--nx-slate-light);
-}
-.nx-faq details[open] summary::after {
-  content: '\\2212';
-}
-.nx-faq p {
-  margin-top: 10px;
-  font-size: 0.95rem;
-  color: var(--nx-slate);
-  line-height: 1.65;
-}
-@media (max-width: 1020px) {
-  .nx-grid-4 {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-@media (max-width: 820px) {
-  .nx-grid-2,
-  .nx-grid-4,
-  .nx-steps,
-  .nx-plans {
-    grid-template-columns: 1fr;
-  }
-  .nx-price-card {
-    padding: 28px 22px;
-  }
-  .nx-hero {
-    padding: 72px 0 64px;
-  }
-  .nx-section {
-    padding: 72px 0;
-  }
-}
-`;
-
-const Svg = ({ children }: { children: React.ReactNode }) => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    {children}
-  </svg>
-);
-
-const CheckIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-    <polyline points="20 6 9 17 4 12" />
-  </svg>
-);
-
-const LEAKS = [
+const STEPS = [
   {
-    title: 'After-hours calls hit voicemail',
-    desc: 'Evenings and weekends are when many people finally make the call. Some hang up on voicemail and call the next name on the list.',
+    title: 'We talk for 15 minutes',
+    desc: 'We look at how new inquiries reach you today (phone, website, forms) and show you where they drop off. Free, no obligation.',
   },
   {
-    title: 'Web forms wait hours for a reply',
-    desc: 'A request that sits until morning is competing with every other business the person contacted that night.',
+    title: 'We build it and test it',
+    desc: 'We set it up on your number and calendar, write the scripts with you, and test realistic calls before it goes live. We aim to have answering and booking live within two weeks of getting calendar access.',
   },
   {
-    title: 'Leads that don’t book are dropped',
-    desc: 'Someone asks about pricing or a consult, doesn’t book on the spot, and nobody follows up.',
-  },
-  {
-    title: 'Past customers go quiet',
-    desc: 'Your list of past patients, clients and customers may hold repeat business that nobody has time to reach out to.',
+    title: 'We run it every month',
+    desc: 'We monitor conversations, fix what isn\u2019t working, add follow-up and reactivation campaigns, and send you a monthly report.',
   },
 ];
 
-const INDUSTRIES = [
-  {
-    title: 'Dental & implant practices',
-    points: ['Answers new-patient and implant calls after hours', 'Books consults and cleanings', 'Recalls patients who are overdue'],
-  },
-  {
-    title: 'Plastic surgery & med spas',
-    points: ['Replies to consult inquiries in minutes', 'Follows up on people who asked about pricing', 'Brings back past clients for their next treatment'],
-  },
-  {
-    title: 'Injury & law firms',
-    points: ['Answers potential-client calls 24/7', 'Collects case basics for your intake team', 'Books consultations, never gives legal advice'],
-  },
-  {
-    title: 'HVAC, roofing & home services',
-    points: ['Picks up emergency and after-hours calls', 'Books estimates and service visits', 'Follows up on quotes that haven’t been signed'],
-  },
-];
+const CORE = ['AI voice receptionist, 24/7', 'Instant text-back for missed calls and web inquiries', 'Booking into your calendar', 'Appointment reminders', 'Monthly review and tuning'];
+const FULL = ['Follow-up with people who don\u2019t book, until they book or opt out', 'No-show recovery and rebooking', 'Past-customer reactivation campaigns', 'Monthly results report'];
+
+const Tick = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+);
 
 const FAQS = [
   {
@@ -344,6 +77,16 @@ export default function HomePage() {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [paused, setPaused] = useState(prefersReducedMotion);
+  const [solid, setSolid] = useState(false);
+
+  // The header is clear over the hero and turns white once it has scrolled by.
+  useEffect(() => {
+    const hero = document.getElementById('hero');
+    if (!hero) return;
+    const io = new IntersectionObserver(([e]) => setSolid(!e.isIntersecting), { rootMargin: '-68px 0px 0px 0px' });
+    io.observe(hero);
+    return () => io.disconnect();
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -381,238 +124,104 @@ export default function HomePage() {
 
   return (
     <div className="nx-app gx">
-      <style>{SITE_CSS + PAGE_CSS}</style>
+      <style>{SITE_CSS}</style>
       <a href="#main" className="nx-skip-link">Skip to main content</a>
 
-      {/* Header, laid over the hero */}
-      <header className="gx-nav">
+      <header className={`gx-nav${solid ? ' is-solid' : ''}`}>
         <div className="gx-nav-in">
-          <a href="./" className="gx-logo" aria-label="Nuvonix Labs home">
-            <span className="gx-logo-disc"><img src={logoMark} alt="" /></span>
-            <span>Nuvonix Labs</span>
-          </a>
+          <a href="./" className="gx-logo" aria-label="Nuvonix Labs home"><Logo /></a>
           <nav className="gx-links-nav" aria-label="Primary navigation">
             <a href="#system">What It Does</a>
             <a href="#industries">Who It&rsquo;s For</a>
             <a href="#plans">Plans</a>
             <a href="#ai-labs">For AI Labs</a>
           </nav>
-          <a href="#contact" className="gx-btn gx-btn-light">Book a Call</a>
+          <a href="#contact" className="gx-btn gx-btn-light gx-nav-btn">Book a Call</a>
         </div>
       </header>
 
       <main id="main">
+        <Hero paused={paused} onTogglePause={() => setPaused((v) => !v)} />
+        <UseCases paused={paused} />
+        <Night />
+        <Examples paused={paused} />
 
-      <Hero paused={paused} onTogglePause={() => setPaused((v) => !v)} />
-      <UseCases paused={paused} />
+        <section className="gx-how" id="how">
+          <div className="gx-wrap">
+            <h2>One call. <br />Then it&rsquo;s our job.</h2>
+            <ol>
+              {STEPS.map((s) => (
+                <li key={s.title}>
+                  <h3>{s.title}</h3>
+                  <p>{s.desc}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
 
-      {/* Where leads slip away */}
-      <section className="nx-section nx-section-surface" id="problem">
-        <div className="nx-container">
-          <div className="nx-section-header">
-            <span className="nx-section-kicker">The problem</span>
-            <h2 className="nx-section-title">Where High-Value Leads Slip Away</h2>
-            <p className="nx-section-sub">
-              When one new patient, case or job is worth thousands, a missed call isn&rsquo;t a small thing. These are the four gaps we close.
-            </p>
+        <section className="gx-wrap gx-plans" id="plans">
+          <div className="gx-head">
+            <h2>A setup fee, <br />then a monthly plan</h2>
+            <p>We quote it after a 15-minute call, based on your call volume, the tools we connect to and which parts you need. You get the price in writing before you decide.</p>
           </div>
-          <div className="nx-grid-4">
-            {LEAKS.map((item) => (
-              <div className="nx-leak-card" key={item.title}>
-                <h3 className="nx-leak-title">{item.title}</h3>
-                <p className="nx-leak-desc">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Industries */}
-      <section className="nx-section" id="industries">
-        <div className="nx-container">
-          <div className="nx-section-header">
-            <span className="nx-section-kicker">Who it&rsquo;s for</span>
-            <h2 className="nx-section-title">Built for Businesses Where Every Lead Is Worth Thousands</h2>
-          </div>
-          <div className="nx-grid-4">
-            {INDUSTRIES.map((item) => (
-              <div className="nx-card" key={item.title}>
-                <h3 className="nx-card-title">{item.title}</h3>
-                <ul className="nx-industry-list">
-                  {item.points.map((p) => (
-                    <li key={p}><CheckIcon /><span>{p}</span></li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="nx-section nx-section-surface" id="how">
-        <div className="nx-container">
-          <div className="nx-section-header">
-            <span className="nx-section-kicker">How it works</span>
-            <h2 className="nx-section-title">From First Call to Live System</h2>
-          </div>
-          <ol className="nx-steps">
-            <li className="nx-step">
-              <h3 className="nx-card-title">15-minute call</h3>
-              <p className="nx-card-desc" style={{ marginTop: '8px' }}>
-                We look at how new inquiries reach you today (phone, website, forms) and show you where they drop off. Free, no obligation.
-              </p>
-            </li>
-            <li className="nx-step">
-              <h3 className="nx-card-title">Build and test</h3>
-              <p className="nx-card-desc" style={{ marginTop: '8px' }}>
-                We set up the system on your number and calendar, write the scripts with you, and test it on realistic calls before it goes live. We aim to have answering and booking live within two weeks of getting calendar access.
-              </p>
-            </li>
-            <li className="nx-step">
-              <h3 className="nx-card-title">We run it every month</h3>
-              <p className="nx-card-desc" style={{ marginTop: '8px' }}>
-                We monitor conversations, fix what isn&rsquo;t working, add follow-up and reactivation campaigns, and send you a monthly report.
-              </p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      {/* Plans */}
-      <section className="nx-section" id="plans">
-        <div className="nx-container">
-          <div className="nx-section-header">
-            <span className="nx-section-kicker">Plans</span>
-            <h2 className="nx-section-title">A Setup Fee, Then a Monthly Plan</h2>
-            <p className="nx-section-sub">We quote it after a 15-minute call, based on your call volume, the tools we connect to and which parts you need. You get the price in writing before you decide.</p>
-          </div>
-          <div className="nx-plans">
-            <div className="nx-price-card">
-              <div className="nx-price-name">Core System</div>
-              <p className="nx-price-for">Answer and book: cover the calls your team can&rsquo;t get to.</p>
-              <ul className="nx-check-list">
-                <li><CheckIcon /><span>AI voice receptionist, 24/7</span></li>
-                <li><CheckIcon /><span>Instant text-back for missed calls and web inquiries</span></li>
-                <li><CheckIcon /><span>Booking into your calendar</span></li>
-                <li><CheckIcon /><span>Appointment reminders</span></li>
-                <li><CheckIcon /><span>Monthly review and tuning</span></li>
+          <div className="gx-plan-grid">
+            <div className="gx-plan">
+              <h3>Core System</h3>
+              <p>Answer and book. Covers the calls your team can&rsquo;t get to.</p>
+              <ul>{CORE.map((c) => <li key={c}><Tick />{c}</li>)}</ul>
+              <a href="#contact" className="gx-btn gx-btn-dark">Get a quote for Core</a>
+            </div>
+            <div className="gx-plan gx-plan-full">
+              <h3>Full System</h3>
+              <p>All four jobs: answer, book, follow up and bring back.</p>
+              <ul>
+                <li><Tick />Everything in Core</li>
+                {FULL.map((c) => <li key={c}><Tick />{c}</li>)}
               </ul>
-              <a href="#contact" className="nx-btn-secondary" style={{ width: '100%', padding: '12px', fontSize: '0.96rem' }}>
-                Book a 15-Minute Call
-              </a>
-            </div>
-            <div className="nx-price-card nx-price-card-featured">
-              <span className="nx-price-tag">Most complete</span>
-              <div className="nx-price-name">Full System</div>
-              <p className="nx-price-for">All four jobs: answer, book, follow up and bring back.</p>
-              <ul className="nx-check-list">
-                <li><CheckIcon /><span>Everything in Core</span></li>
-                <li><CheckIcon /><span>Follow-up with people who don&rsquo;t book, until they book or opt out</span></li>
-                <li><CheckIcon /><span>No-show recovery and rebooking</span></li>
-                <li><CheckIcon /><span>Past-customer reactivation campaigns</span></li>
-                <li><CheckIcon /><span>Monthly results report</span></li>
-              </ul>
-              <a href="#contact" className="nx-btn-primary" style={{ width: '100%', padding: '13px', fontSize: '0.96rem' }}>
-                Book a 15-Minute Call
-              </a>
+              <a href="#contact" className="gx-btn gx-btn-lime">Get a quote for Full</a>
             </div>
           </div>
-          <div className="nx-offer">
-            <strong>Founding clients:</strong> our first three clients get a reduced setup fee in exchange for honest feedback we can share.
+          <div className="gx-plan-notes">
+            <p><strong>Founding clients:</strong> our first three clients get a reduced setup fee in exchange for honest feedback we can share.</p>
+            <p>Three-month minimum, then month to month. Phone and AI usage are included up to an agreed monthly volume, set in your quote.</p>
           </div>
-          <p className="nx-fine-print">
-            Three-month minimum, then month to month. Phone and AI usage are included up to an agreed monthly volume, set in your quote.
-          </p>
-        </div>
-      </section>
+        </section>
 
-      {/* Privacy notes */}
-      <section className="nx-section nx-section-surface" id="privacy">
-        <div className="nx-container">
-          <div className="nx-section-header">
-            <span className="nx-section-kicker">Privacy</span>
-            <h2 className="nx-section-title">Careful With Your Customers&rsquo; Information</h2>
-          </div>
-          <div className="nx-grid-2">
-            <div className="nx-note">
-              <h3 className="nx-note-title">For medical and dental practices</h3>
-              <p>
-                Before the system handles any patient information, we sign a HIPAA Business Associate Agreement with your practice and have one in place with each provider that touches that information. It works with contact, scheduling and inquiry details, not treatment notes or charts.
-              </p>
+        <section className="gx-privacy" id="privacy">
+          <div className="gx-wrap">
+            <h2>Careful with your customers&rsquo; information</h2>
+            <div>
+              <h3>Medical and dental practices</h3>
+              <p>Before the system handles any patient information, we sign a HIPAA Business Associate Agreement with your practice and have one in place with each provider that touches that information. It works with contact, scheduling and inquiry details, not treatment notes or charts.</p>
             </div>
-            <div className="nx-note">
-              <h3 className="nx-note-title">For law firms</h3>
-              <p>
-                The system handles intake only: it collects contact details and case basics for your team and books consultations. It never gives legal advice or promises representation, and your attorneys decide which cases to take.
-              </p>
+            <div>
+              <h3>Law firms</h3>
+              <p>The system handles intake only: it collects contact details and case basics for your team and books consultations. It never gives legal advice or promises representation, and your attorneys decide which cases to take.</p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* For AI labs: RL environments and evaluations */}
-      <section className="nx-section" id="ai-labs">
-        <div className="nx-container">
-          <div className="nx-section-header">
-            <span className="nx-section-kicker">For AI labs</span>
-            <h2 className="nx-section-title">Finance &amp; Accounting RL Environments and Evaluations</h2>
-            <p className="nx-section-sub">
-              We also build expert-written finance and accounting tasks for teams training and evaluating frontier models: realistic multi-file scenarios, deterministic answer keys and automated graders that score a model against verified ground truth.
-            </p>
-          </div>
-          <div className="nx-grid-3">
-            <div className="nx-card">
-              <div className="nx-card-icon">
-                <Svg>
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <polyline points="14 2 14 8 20 8" />
-                  <line x1="16" y1="13" x2="8" y2="13" />
-                  <line x1="16" y1="17" x2="8" y2="17" />
-                </Svg>
-              </div>
-              <h3 className="nx-card-title">Realistic business scenarios</h3>
-              <p className="nx-card-desc">Multi-file tasks built from ledgers, contracts and payment data, grounded in the standards a model has to apply, such as ASC 606.</p>
-            </div>
-            <div className="nx-card">
-              <div className="nx-card-icon">
-                <Svg>
-                  <polyline points="20 6 9 17 4 12" />
-                </Svg>
-              </div>
-              <h3 className="nx-card-title">Deterministic answer keys</h3>
-              <p className="nx-card-desc">Step-by-step derivations and exact citations, with integer-cent verification code, so every attempt is graded against verified ground truth.</p>
-            </div>
-            <div className="nx-card">
-              <div className="nx-card-icon">
-                <Svg>
-                  <polyline points="16 18 22 12 16 6" />
-                  <polyline points="8 6 2 12 8 18" />
-                </Svg>
-              </div>
-              <h3 className="nx-card-title">Graders for RL and evals</h3>
-              <p className="nx-card-desc">Binary or rubric scoring formatted for automated training and evaluation harnesses, or for expert human review.</p>
+        <section className="gx-wrap gx-labs" id="ai-labs">
+          <div className="gx-labs-copy">
+            <span className="gx-pill-tag"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" /></svg></span>For AI labs</span>
+            <h2>Finance and accounting RL environments and evaluations</h2>
+            <p>We also build expert-written finance and accounting tasks for teams training and evaluating frontier models: realistic multi-file scenarios, deterministic answer keys and automated graders that score a model against verified ground truth.</p>
+            <div className="gx-labs-links">
+              <a href="eval/" className="gx-btn gx-btn-dark">See the AI Lab Offer</a>
+              <a href="https://github.com/Adith-A/nuvonix-accounting-eval-sample" target="_blank" rel="noopener noreferrer" className="gx-btn gx-btn-line">View the Public Sample on GitHub</a>
             </div>
           </div>
-          <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginTop: 36 }}>
-            <a href="eval/" className="nx-btn-primary" style={{ padding: '13px 28px', fontSize: '0.96rem' }}>
-              See the AI Lab Offer
-            </a>
-            <a href="https://github.com/Adith-A/nuvonix-accounting-eval-sample" target="_blank" rel="noopener noreferrer" className="nx-btn-secondary" style={{ padding: '12px 26px', fontSize: '0.96rem' }}>
-              View the Public Sample on GitHub
-            </a>
-          </div>
-        </div>
-      </section>
+          <dl>
+            <div><dt>Realistic business scenarios</dt><dd>Multi-file tasks built from ledgers, contracts and payment data, grounded in the standards a model has to apply, such as ASC 606.</dd></div>
+            <div><dt>Deterministic answer keys</dt><dd>Step-by-step derivations and exact citations, with integer-cent verification code, so every attempt is graded against verified ground truth.</dd></div>
+            <div><dt>Graders for RL and evals</dt><dd>Binary or rubric scoring formatted for automated training and evaluation harnesses, or for expert human review.</dd></div>
+          </dl>
+        </section>
 
-      {/* FAQ */}
-      <section className="nx-section nx-section-surface" id="faq">
-        <div className="nx-container">
-          <div className="nx-section-header">
-            <span className="nx-section-kicker">Questions</span>
-            <h2 className="nx-section-title">Common Questions</h2>
-          </div>
-          <div className="nx-faq">
+        <section className="gx-wrap gx-faq" id="faq">
+          <h2>Common questions</h2>
+          <div>
             {FAQS.map((f) => (
               <details key={f.q}>
                 <summary>{f.q}</summary>
@@ -620,21 +229,17 @@ export default function HomePage() {
               </details>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Contact */}
-      <section className="nx-section" id="contact">
-        <div className="nx-container">
-          <div className="nx-section-header">
-            <span className="nx-section-kicker">Get started</span>
-            <h2 className="nx-section-title">Book a 15-Minute Call</h2>
-            <p className="nx-section-sub">
-              Tell us a little about your business and we&rsquo;ll get back to you to find a time. Serving Louisville, Southern Indiana and Indianapolis, in person or remote. Prefer email? Write to{' '}
-              <a href="mailto:contact@nuvonixlabs.com" style={{ color: 'var(--nx-blue)', textDecoration: 'underline', fontWeight: 600 }}>contact@nuvonixlabs.com</a>.
-            </p>
-          </div>
-
+        <section className="gx-contact" id="contact">
+          <div className="gx-wrap">
+            <div className="gx-contact-copy">
+              <h2>Let&rsquo;s catch the next one</h2>
+              <p>
+                Tell us a little about your business and we&rsquo;ll get back to you to find 15 minutes. We serve Louisville, Southern Indiana and Indianapolis, in person or remote.
+              </p>
+              <p>Prefer email? <a href="mailto:contact@nuvonixlabs.com">contact@nuvonixlabs.com</a></p>
+            </div>
           <div className="nx-contact-card">
             {sent ? (
               <div className="nx-success-box">
@@ -696,36 +301,11 @@ export default function HomePage() {
               </form>
             )}
           </div>
-        </div>
-      </section>
-
+          </div>
+        </section>
       </main>
 
-      {/* Footer */}
-      <footer className="nx-footer">
-        <div className="nx-container">
-          <div className="nx-footer-inner">
-            <a href="./" style={{ display: 'flex', alignItems: 'center', gap: '10px' }} aria-label="Nuvonix Labs home">
-              <img src={logoMark} alt="" className="nx-footer-logo-img" />
-              <strong style={{ color: 'var(--nx-navy)', fontSize: '1.05rem', letterSpacing: '-0.02em' }}>Nuvonix Labs</strong>
-            </a>
-            <nav className="nx-footer-links" aria-label="Footer navigation">
-              <a href="#system" className="nx-footer-link">What It Does</a>
-              <a href="#plans" className="nx-footer-link">Plans</a>
-              <a href="#contact" className="nx-footer-link">Book a Call</a>
-              <a href="services/" className="nx-footer-link">AI Policy for Accounting Firms</a>
-              <a href="#ai-labs" className="nx-footer-link">RL Environments &amp; Evals for AI Labs</a>
-              <a href="privacy/" className="nx-footer-link">Privacy Policy</a>
-              <a href="terms/" className="nx-footer-link">Terms of Use</a>
-              <a href="accessibility/" className="nx-footer-link">Accessibility</a>
-            </nav>
-          </div>
-          <div className="nx-footer-bottom">
-            <span>&copy; 2026 Nuvonix LLC. All rights reserved.</span>
-            <span>Direct Email: <a href="mailto:contact@nuvonixlabs.com" style={{ color: 'var(--nx-navy)', fontWeight: 600, textDecoration: 'underline' }}>contact@nuvonixlabs.com</a></span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter paused={paused} />
     </div>
   );
 }

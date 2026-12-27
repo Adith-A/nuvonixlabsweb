@@ -53,6 +53,13 @@ export const HERO_HILLS: Hill[] = [
   { ridge: (x) => 0.22 + 0.15 * Math.sin(x * 4.4 + 4.3), depth: 0.40, blade: 0.165, count: 3400 },
 ];
 
+// Lower, flatter hills for the footer, so the name behind them stays readable.
+export const FOOT_HILLS: Hill[] = [
+  { ridge: (x) => 0.38 + 0.045 * Math.sin(x * 5 + 0.9), depth: 0.24, blade: 0.085, count: 3600 },
+  { ridge: (x) => 0.30 + 0.06 * Math.cos(x * 4.4 + 0.3), depth: 0.30, blade: 0.115, count: 3600 },
+  { ridge: (x) => 0.19 + 0.07 * Math.sin(x * 4.4 + 4.3), depth: 0.36, blade: 0.165, count: 3000 },
+];
+
 function rng(seed: number) {
   let a = seed;
   return () => {

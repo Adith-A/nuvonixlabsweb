@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import logoMark from '../assets/logo-mark.png';
+import Logo from '../Logo';
 
 // An example of how one inquiry moves through the system. It is an
 // illustration, not a screenshot of client software, and is labelled that way.
@@ -123,8 +123,7 @@ export default function WorkflowBoard({ paused }: { paused: boolean }) {
     <div className="gx-board" role="group" aria-label="Interactive example of how the system handles an inquiry">
       <div className="gx-side">
         <div className="gx-side-brand">
-          <img src={logoMark} alt="" />
-          <span>Nuvonix</span>
+          <Logo />
         </div>
         <div className="gx-side-label">Four jobs</div>
         <div className="gx-side-list">
